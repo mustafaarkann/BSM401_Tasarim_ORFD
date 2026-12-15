@@ -1,0 +1,45 @@
+bolum;karsilastirma;olcut;fark;alt;ust;anlamli
+dogrulama;PIDNet-S - DeepLabV3+;iou;-5.9;-8.79;-4.17;evet
+dogrulama;PIDNet-S - DeepLabV3+;tehlikeli_hata;4.2;1.7;7.78;evet
+dogrulama;PIDNet-S - DeepLabV3+;tehlikeli_hata_3;1.52;0.35;3.37;evet
+dogrulama;PIDNet-S - ROD;iou;-4.67;-8.86;-1.98;evet
+dogrulama;PIDNet-S - ROD;tehlikeli_hata;1.04;-3.39;6.26;hayir
+dogrulama;PIDNet-S - ROD;tehlikeli_hata_3;-0.21;-2.49;2.28;hayir
+dogrulama;PIDNet-S - Topluluk;iou;-6.93;-9.75;-5.37;evet
+dogrulama;PIDNet-S - Topluluk;tehlikeli_hata;4.73;2.32;8.32;evet
+dogrulama;PIDNet-S - Topluluk;tehlikeli_hata_3;1.82;0.64;3.76;evet
+dogrulama;DeepLabV3+ - ROD;iou;1.23;-1.88;3.7;hayir
+dogrulama;DeepLabV3+ - ROD;tehlikeli_hata;-3.16;-6.04;-0.58;evet
+dogrulama;DeepLabV3+ - ROD;tehlikeli_hata_3;-1.73;-3.55;-0.4;evet
+dogrulama;DeepLabV3+ - Topluluk;iou;-1.03;-1.62;-0.53;evet
+dogrulama;DeepLabV3+ - Topluluk;tehlikeli_hata;0.53;-0.08;1.1;hayir
+dogrulama;DeepLabV3+ - Topluluk;tehlikeli_hata_3;0.3;0.08;0.6;evet
+dogrulama;ROD - Topluluk;iou;-2.26;-4.59;0.49;hayir
+dogrulama;ROD - Topluluk;tehlikeli_hata;3.69;1.27;6.35;evet
+dogrulama;ROD - Topluluk;tehlikeli_hata_3;2.03;0.76;3.81;evet
+dogrulama;PIDNet-S: iki bolgeli - uc bolgeli;tehlikeli_hata;6.55;4.96;8.58;evet
+dogrulama;DeepLabV3+: iki bolgeli - uc bolgeli;tehlikeli_hata;3.87;2.56;5.15;evet
+dogrulama;ROD: iki bolgeli - uc bolgeli;tehlikeli_hata;5.3;3.3;7.27;evet
+dogrulama;Topluluk: iki bolgeli - uc bolgeli;tehlikeli_hata;3.64;2.48;4.88;evet
+test;PIDNet-S - DeepLabV3+;iou;-4.14;-7.0;-2.45;evet
+test;PIDNet-S - DeepLabV3+;tehlikeli_hata;-0.38;-1.26;0.85;hayir
+test;PIDNet-S - DeepLabV3+;tehlikeli_hata_3;0.0;-0.05;0.12;hayir
+test;PIDNet-S - ROD;iou;-3.84;-6.57;-2.05;evet
+test;PIDNet-S - ROD;tehlikeli_hata;-0.67;-1.87;0.67;hayir
+test;PIDNet-S - ROD;tehlikeli_hata_3;-0.13;-0.36;0.04;hayir
+test;PIDNet-S - Topluluk;iou;-4.49;-6.93;-3.07;evet
+test;PIDNet-S - Topluluk;tehlikeli_hata;0.23;-0.42;1.31;hayir
+test;PIDNet-S - Topluluk;tehlikeli_hata_3;0.06;0.02;0.14;evet
+test;DeepLabV3+ - ROD;iou;0.3;-0.23;0.8;hayir
+test;DeepLabV3+ - ROD;tehlikeli_hata;-0.29;-0.9;0.19;hayir
+test;DeepLabV3+ - ROD;tehlikeli_hata_3;-0.13;-0.34;-0.03;evet
+test;DeepLabV3+ - Topluluk;iou;-0.35;-0.87;0.08;hayir
+test;DeepLabV3+ - Topluluk;tehlikeli_hata;0.61;0.25;1.02;evet
+test;DeepLabV3+ - Topluluk;tehlikeli_hata_3;0.06;-0.02;0.1;hayir
+test;ROD - Topluluk;iou;-0.65;-1.46;-0.07;evet
+test;ROD - Topluluk;tehlikeli_hata;0.9;0.4;1.61;evet
+test;ROD - Topluluk;tehlikeli_hata_3;0.19;0.06;0.41;evet
+test;PIDNet-S: iki bolgeli - uc bolgeli;tehlikeli_hata;2.52;1.7;3.66;evet
+test;DeepLabV3+: iki bolgeli - uc bolgeli;tehlikeli_hata;2.9;2.02;3.92;evet
+test;ROD: iki bolgeli - uc bolgeli;tehlikeli_hata;3.06;1.91;4.44;evet
+test;Topluluk: iki bolgeli - uc bolgeli;tehlikeli_hata;2.35;1.45;3.31;evet

@@ -1,0 +1,13 @@
+bolum;egitim;blok_uzunlugu;acf_1;acf_10;acf_50
+validation;deeplabv3p_t0;48;0.937;0.685;0.087
+validation;deeplabv3p_t1;46;0.951;0.705;0.058
+validation;pidnet_s_t0;47;0.983;0.802;0.031
+validation;pidnet_s_t1;50;0.986;0.84;0.093
+validation;rod_t0;44;0.933;0.677;0.044
+validation;topluluk_t0;44;0.953;0.708;0.062
+testing;deeplabv3p_t0;113;0.953;0.73;0.291
+testing;deeplabv3p_t1;52;0.947;0.69;0.107
+testing;pidnet_s_t0;101;0.981;0.794;0.315
+testing;pidnet_s_t1;81;0.99;0.896;0.339
+testing;rod_t0;66;0.928;0.688;0.173
+testing;topluluk_t0;90;0.968;0.756;0.283

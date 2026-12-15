@@ -1,0 +1,52 @@
+{
+ "model": "deeplabv3p",
+ "tohum": 0,
+ "esik": 0.998,
+ "dogrulama": {
+  "piksel": 1147392000,
+  "iou": 0.8389254425541565,
+  "tehlikeli_hata": 0.04269571640446517,
+  "duyarlilik": 0.8715348125004313,
+  "ust_esik": 0.998,
+  "belirsiz_orani": 0.09774060042252343,
+  "tehlikeli_hata_3": 0.00518494048671661,
+  "duyarlilik_3": 0.5894111130581663,
+  "azalma": 0.8785606397232308
+ },
+ "test": {
+  "piksel": 2021068800,
+  "iou": 0.9365526311521031,
+  "tehlikeli_hata": 0.0301397283480711,
+  "duyarlilik": 0.9646277833068687,
+  "ust_esik": 0.998,
+  "belirsiz_orani": 0.04757226522916983,
+  "tehlikeli_hata_3": 0.0016156497215945858,
+  "duyarlilik_3": 0.8213362476736833,
+  "azalma": 0.9463946820311011
+ },
+ "risk_kapsama_test": [
+  {
+   "belirsiz_orani": 0.05,
+   "tehlikeli_hata": 0.0014553721979551578,
+   "duyarlilik": 0.8127063577993179,
+   "azalma": 0.9517124978318426
+  },
+  {
+   "belirsiz_orani": 0.1,
+   "tehlikeli_hata": 0.0009024451165697571,
+   "duyarlilik": 0.6326054315909142,
+   "azalma": 0.9700579545327086
+  },
+  {
+   "belirsiz_orani": 0.15,
+   "tehlikeli_hata": 0.0009024451165697554,
+   "duyarlilik": 0.4520544830781189,
+   "azalma": 0.9700579545327086
+  }
+ ],
+ "parametre_milyon": 4.37877,
+ "egitilen_parametre_milyon": 4.37877,
+ "fps": 102.84604281900661,
+ "gpu": "Tesla T4",
+ "girdi": "640x352"
+}

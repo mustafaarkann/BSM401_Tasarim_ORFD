@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# buyuk ya da bize ait olmayan dosyalar
+sonuclar/demo/*.mp4
+*.zip
+*.pt
+BSM401_Sablon_*.docx
+BSM498_Sablon_*.docx
+Dergi_Ozet_Bicimi*.docx
+Poster_Formati*.pptx
+Ekran görüntüsü*.png
+
+# kisisel belgeler (TUBITAK basvurusu)
+*arastirma_onerisi*.pdf
+
+# Word'un acik dosya kilidi
+~$*
+
+# calisma notlari (odevin parcasi degil)
+MURAT_EGITIM_REHBERI.*
+DEVAM_NOTLARI.md

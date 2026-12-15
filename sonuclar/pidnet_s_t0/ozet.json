@@ -1,0 +1,25 @@
+{
+ "esik": 0.992,
+ "fps": 93.09506630134496,
+ "gpu": "Tesla T4",
+ "risk_kapsama_test": [
+  {
+   "belirsiz_orani": 0.05,
+   "tehlikeli_hata": 0.0014584001825468412,
+   "duyarlilik": 0.8056451144620018,
+   "azalma": 0.9606626771480726
+  },
+  {
+   "belirsiz_orani": 0.1,
+   "tehlikeli_hata": 0.00019060613334928898,
+   "duyarlilik": 0.6259884105115776,
+   "azalma": 0.9948587945237194
+  },
+  {
+   "belirsiz_orani": 0.15,
+   "tehlikeli_hata": 0.00011959282540516749,
+   "duyarlilik": 0.44534045158648705,
+   "azalma": 0.9967742313529324
+  }
+ ]
+}
