@@ -131,11 +131,7 @@ Belirsiz bölge bütün modellerde, hem testte hem doğrulamada tehlikeli hatay�
 
 **Şekil 4.5.** Belirsiz bölge olmadan ve belirsiz bölgeyle tehlikeli hata oranı (hata çubukları %95 güven aralığı)
 
-Doğrulamada seçilen eşikler 1'e çok yakın çıktı:
-
-| | PIDNet-S (tohum 0 / 1) | DeepLabV3+ | ROD | Topluluk |
-|---|---|---|---|---|
-| Seçilen eşik | 0,992 / 0,930 | 0,998 | 0,989 | 0,988 |
+Doğrulamada seçilen eşikler 1'e çok yakın çıktı: PIDNet-S'te 0,992 (tohum 0) ve 0,930 (tohum 1), DeepLabV3+'ta 0,998, ROD'da 0,989, toplulukta 0,988.
 
 Bu, modellerin sürülebilir dedikleri piksellerin çok büyük kısmına 0,99'un üstünde olasılık verdiğini gösteriyor. Hatalı piksellerin önemli bir kısmı da bu "çok emin" görünen grubun içinde kalıyor.
 
