@@ -61,6 +61,6 @@ Bu proje boyunca derin öğrenmeyle görüntü bölütleme modellerinin eğitilm
 Sınırlı ve kesintili bir hesaplama ortamında çalışmak bize yazılım tasarımı açısından da önemli dersler verdi:
 - Kaldığı yerden devam edebilen bir kod yazmanın önemi.
 - İşi küçük parçalara bölmenin faydası.
-- Kodu önce sahte veriyle denemenin GPU süresinden ve paradan kazandırdığı.
+- Kodu önce sahte veriyle denemenin kısıtlı GPU süremizden kazandırdığı.
 
 Plandan sapmak zorunda kaldığımız her noktada kararımızı ve gerekçesini kaydetmenin, sonuçları dürüstçe raporlamayı kolaylaştırdığını da deneyimledik.

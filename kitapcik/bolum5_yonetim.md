@@ -46,7 +46,7 @@ Görev dağılımı Tablo 5.2'de verilmiştir.
 
 | İş | Mustafa Arkan | Murat Haktan Balım |
 |---|---|---|
-| Literatür taraması ve araştırma önerisi | ✓ | |
+| Literatür taraması ve araştırma önerisi | ✓ | ✓ |
 | Veri setinin indirilmesi ve doğrulanması | ✓ | |
 | Hava ve ışık koşullarının etiketlenmesi (bağımsız iki etiketleyici) | ✓ | ✓ |
 | Yazılımın tasarımı ve kodlanması | ✓ | |
@@ -61,7 +61,7 @@ Koşul etiketlemesinde iki etiketleyicinin birbirinden bağımsız çalışması
 
 ### 5.3.1. Donanım ve hizmet maliyeti
 
-Projede yeni bir donanım satın almadık. Analiz, grafik ve testler için kendi dizüstü bilgisayarlarımızı kullandık. Eğitim ve değerlendirme için Google Colab'ın kullandıkça öde (pay-as-you-go) seçeneğini kullandık. Bu seçenekte "compute unit" adlı birimler satın alınıyor ve GPU kullanıldıkça harcanıyor. NVIDIA T4 GPU saatte yaklaşık 1,32 birim harcıyor.
+Projede yeni bir donanım satın almadık. Analiz, grafik ve testler için kendi dizüstü bilgisayarlarımızı kullandık. Eğitim ve değerlendirme için Google Colab'ı ücretsiz olarak kullandık. Colab'da GPU kullanımı "compute unit" adlı birimlerle ölçülüyor; NVIDIA T4 GPU saatte yaklaşık 1,32 birim harcıyor. Kullanımımızı bu birimlerle izledik.
 
 GPU kullanımını eğitim kayıtlarındaki sürelerden tahmin ettik (Tablo 5.3).
 
@@ -75,7 +75,7 @@ GPU kullanımını eğitim kayıtlarındaki sürelerden tahmin ettik (Tablo 5.3)
 | Veri hazırlama, denemeler ve hata ayıklama | 2 | 2,5 |
 | **Toplam** | **≈ 22** | **≈ 29** |
 
-Projenin parasal maliyeti yalnızca Colab birimlerinden oluşuyor. Satın aldığımız birim paketinin tutarı **[… TL]**. Projede kullanılan birimlerin tutarı bunun yaklaşık **[… TL]**'sidir. Drive'da ek ücretli depolama kullanmadık.
+Projede parasal bir harcama yapmadık: Colab'ı ücretsiz kullandık, Drive'da ek ücretli depolamaya ihtiyaç duymadık.
 
 Önerideki ön hesapta bütün deneyler için yaklaşık 300 GPU saati öngörmüştük. Gerçekte bunun onda birinden azını kullandık. Farkın nedenleri:
 - Eğitim sayısı 9'dan 5'e indi.
