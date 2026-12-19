@@ -11,7 +11,7 @@
   - B231210089 - Mustafa ARKAN
   - B231210083 - Murat Haktan BALIM
 - **Bölüm:** BİLGİSAYAR MÜHENDİSLİĞİ
-- **Danışman:** [unvan] İsmail ÖZTEL
+- **Danışman:** Doç. Dr. İsmail ÖZTEL
 - **Dönem:** 2026-2027 Güz Dönemi
 
 ## ÖNSÖZ
@@ -20,7 +20,7 @@ Arazide ilerleyen bir aracın önündeki zeminin neresinden güvenle geçebilece
 
 Çalışmanın konusu, TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı'na sunduğumuz araştırma önerisiyle aynıdır. Bu kitapçıkta önerinin dönem içinde gerçekleştirdiğimiz kısmını anlattık. Plandan ayrıldığımız noktaları da gerekçeleriyle birlikte açıkça yazdık.
 
-Çalışma boyunca bize yol gösteren danışman hocamız İsmail ÖZTEL'e teşekkür ederiz. ORFD veri setini ve kullandığımız modellerin kodlarını açık olarak paylaşan araştırmacılara da teşekkür ederiz. Bu paylaşımlar olmasaydı bu çalışmayı bir dönemde yapmamız mümkün olmazdı.
+Çalışma boyunca bize yol gösteren danışman hocamız Doç. Dr. İsmail ÖZTEL'e teşekkür ederiz. ORFD veri setini ve kullandığımız modellerin kodlarını açık olarak paylaşan araştırmacılara da teşekkür ederiz. Bu paylaşımlar olmasaydı bu çalışmayı bir dönemde yapmamız mümkün olmazdı.
 
 ## SİMGELER VE KISALTMALAR LİSTESİ
 
