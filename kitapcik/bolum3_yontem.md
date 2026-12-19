@@ -63,7 +63,7 @@ Bu yüzden etiketleri makaledeki sayılarla tutarlı olacak şekilde birleştird
 
 Problemi SciPy'nin `milp` çözücüsüyle çözdük. Etiketlerin kesinlik düzeyi bölümden bölüme değişiyor:
 - **Doğrulama bölümü:** Makaledeki sayılara uyan tek bir çözüm var.
-- **Test bölümü:** İki kayıt arasındaki belirsizliği görüntülere tekrar bakarak giderdik.
+- **Test bölümü:** Makaledeki sayılara uyan birden çok çözüm vardı. Hangisinin doğru olduğuna görüntülere tekrar bakarak karar verdik.
 - **Eğitim bölümü:** Sayılara uyan birden çok çözüm var. Bu yüzden eğitim etiketlerini kesin saymadık ve yalnızca koşulların eğitimde ne kadar temsil edildiğini göstermek için kullandık.
 
 Sonuçta ortaya çıkan koşul dağılımı Tablo 3.2'de verilmiştir.
@@ -117,7 +117,7 @@ Tablo 3.2'den önemli bir sınırlama çıkıyor. Doğrulama ve test bölümleri
 
 Görüntüler 1280×720 boyutunda. PIDNet-S ve DeepLabV3+ için girdileri 640×352'ye küçülttük. Bunun iki nedeni vardı:
 - Tam boyutla eğitim T4 GPU'da hem bellek hem süre bakımından bütçemizi aşıyordu.
-- Bu iki model girdi boyutunun 32'ye bölünebilmesini istiyor. 640×352, orijinal en-boy oranına (640×360) en yakın uygun boyut.
+- Bu iki modelin kodlayıcısı görüntüyü 32 kat küçülttüğü için girdi kenarlarının 32'nin katı olması gerekiyor. 640×352, orijinal en-boy oranına (640×360) en yakın uygun boyut.
 
 ROD'da girdiyi 1024×576'ya küçülttük ve [8]'deki gibi alt kısmını sıfırla doldurarak 1024×1024 yaptık. Çünkü EfficientSAM kodlayıcısı 1024×1024 girdiyle eğitilmiş. Modelin çıktısındaki doldurulmuş kısmı kestik.
 
@@ -243,15 +243,15 @@ Bu bölümde anlattığımız tercihler ve gerekçeleri Tablo 3.4'te bir arada v
 
 **Tablo 3.4.** Yöntem tercihleri ve gerekçeleri
 
-| Konu | Tercihimiz | Gerekçe | Bakılan seçenek |
+| Konu | Tercihimiz | Gerekçe | Seçmediğimiz seçenek |
 |---|---|---|---|
 | Veri seti | ORFD [4] | Sürülebilir alan doğrudan etiketli; koşullar çeşitli; yayımlanmış sonuçlar var | RUGD, RELLIS-3D, GOOSE [5]-[7] |
 | Verinin kaynağı | Topluluk kopyası + SHA-1 doğrulaması | Resmi kanallar çalışmadı; özetler kopyanın resmiyle aynı olduğunu gösterdi | Resmi torrent, Baidu |
 | Bölümler | Orijinal ayrım, kayıt bazlı | Benzer kareler eğitimle testi karıştırmasın; literatürle karşılaştırılabilsin | Rastgele ayrım |
 | Koşul etiketi | İki kişi bağımsız + makaledeki sayılara uydurma | Gözle etiketleme tek başına güvenilir değil (hava κ = 0,46) | Tek kişinin etiketi |
-| Hafif model | PIDNet-S [11] | Gerçek zamanlı tasarım, araç üzerinde çalışabilir | Daha büyük modeller |
+| Hafif model | PIDNet-S [11] | Gerçek zamanlı çalışmak için tasarlanmış; araç üzerinde çalışabilir | — |
 | Klasik model | DeepLabV3+ (MobileNetV2) [14] | [8]'deki sonuçla aynı gövde, doğrudan karşılaştırma | Başka gövdeler |
-| Ön eğitimli model | ROD [8] | ORFD'de en yüksek bildirilen sonuç; açık kaynak kodu var | DINOv2 tabanlı yaklaşımlar [17] |
+| Ön eğitimli model | ROD [8] | ORFD'de en yüksek bildirilen sonuç; açık kaynak kodu var | DINOv2 [17] (öneride B planıydı; ROD'un kodu çalıştığı için gerek kalmadı) |
 | Güven ölçüsü | Modelin kendi olasılığı | Ek hesap ve ek model gerektirmiyor | Çoklu çalıştırma, ek belirsizlik ağı |
 | Belirsiz bölgenin yeri | 0,5 < p < t | Yalnız tehlikeli hata olabilecek pikselleri hedefliyor; hiçbir karar tersine dönmüyor | 0,5'in iki yanında simetrik bant |
 | Eşik seçimi | Doğrulamada, belirsiz ≤ %10, testte sabit | Test verisine bakmadan seçim; görülmemiş veriye taşınabilirlik ölçülüyor | Testte seçim |
