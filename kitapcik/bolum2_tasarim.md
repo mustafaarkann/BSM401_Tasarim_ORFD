@@ -1,12 +1,12 @@
 # BÖLÜM 2. SİSTEMİN TASARIMI
 
-Bu bölümde geliştirdiğimiz sistemin genel yapısını, gereksinimlerini, birimler arasındaki veri akışını, yazılım mimarisini ve kullandığımız araçları anlattık. Projede yeni bir donanım tasarlamadık; sistemin tamamı yazılımdan oluşuyor ve hazır bir bulut GPU hizmeti üzerinde çalışıyor. Bu yüzden donanımla ilgili kısımları (maliyet, enerji) gerçekte kullandığımız hesaplama kaynağı üzerinden ele aldık.
+Bu bölümde geliştirdiğimiz sistemin genel yapısını, gereksinimlerini, birimler arasındaki veri akışını, yazılım mimarisini ve kullandığımız araçları anlattık. Projede yeni bir donanım tasarlamadık; sistemin tamamı yazılımdan oluşuyor ve hazır bir bulut GPU hizmeti üzerinde çalışıyor. Bu yüzden donanımla ilgili kısımları (maliyet, enerji) gerçekte kullandığımız hesaplama kaynağı ve sistemin araçta çalışması için gereken örnek bir gömülü donanım üzerinden ele aldık (Bölüm 5.3).
 
 ## 2.1. Sistemin Genel Yapısı
 
 Sistemin blok şeması Şekil 2.1'de verilmiştir. Kameradan gelen 1280×720 boyutundaki renkli görüntü önce modelin girdi boyutuna küçültülüp normalize edilir. Bölütleme modeli her piksel için iki sınıflı bir çıktı üretir; bu çıktıdan softmax ile her pikselin sürülebilir olma olasılığı (p) hesaplanır. Olasılık haritası tekrar orijinal boyuta büyütülür ve üç bölgeli karar birimine gelir.
 
-Üç bölgeli karar biriminde iki eşik vardır. Alt eşik 0,5'te sabittir: p ≤ 0,5 olan pikseller sürülemez sayılır. Üst eşik (e) ise her model için doğrulama bölümünde seçilir. p, 0,5 ile e arasındaysa piksel belirsiz, e'nin üstündeyse sürülebilir sayılır. Böylece model sürülebilir dediği ama yeterince emin olmadığı pikselleri ayrıca işaretlemiş olur. Çıktı, görüntünün üzerine renkli olarak çizilir: yeşil sürülebilir, sarı belirsiz. Gerçek bir araçta sarı bölge, aracın yavaşlaması ya da durması için kullanılabilir.
+Üç bölgeli karar biriminde iki eşik vardır. Alt eşik 0,5'te sabittir: p ≤ 0,5 olan pikseller sürülemez sayılır. Üst eşik (t) ise her model için doğrulama bölümünde seçilir. p, 0,5 ile t arasındaysa piksel belirsiz, t ya da üstündeyse sürülebilir sayılır. Böylece model sürülebilir dediği ama yeterince emin olmadığı pikselleri ayrıca işaretlemiş olur. Çıktı, görüntünün üzerine renkli olarak çizilir: yeşil sürülebilir, sarı belirsiz. Gerçek bir araçta sarı bölge, aracın yavaşlaması ya da durması için kullanılabilir.
 
 ![Şekil 2.1](sekiller/sekil_blok_sema.png)
 
@@ -22,7 +22,7 @@ Gereksinimleri öneri aşamasındaki hedeflerden ve çalışma sırasında ortay
 
 | No | Gereksinim | Nasıl doğrulanır |
 |---|---|---|
-| F1 | Sistem, ORFD veri setinin dosyalarının bozulmadan indirildiğini kontrol etmelidir. | Her dosya, resmî torrent dosyasındaki SHA-1 özetleriyle karşılaştırılır. |
+| F1 | Sistem, ORFD veri setinin dosyalarının bozulmadan indirildiğini kontrol etmelidir. | Her dosya, resmi torrent dosyasındaki SHA-1 özetleriyle karşılaştırılır. |
 | F2 | Sistem, görüntüleri zaman damgalarına göre sürüş kayıtlarına ayırmalıdır. | Kayıt sayısı ve kare sayıları veri seti makalesiyle karşılaştırılır. |
 | F3 | Her kayda hava ve ışık koşulu etiketi verilmelidir. | İki kişinin bağımsız etiketleri karşılaştırılır (kappa), sayılar makaledeki dağılımla kontrol edilir. |
 | F4 | Sistem, üç farklı bölütleme modelini aynı eğitim verisiyle eğitebilmelidir. | Her model için eğitim günlüğü ve en iyi ağırlık dosyası oluşur. |
@@ -30,7 +30,7 @@ Gereksinimleri öneri aşamasındaki hedeflerden ve çalışma sırasında ortay
 | F6 | Sistem, pikselleri sürülebilir, belirsiz ve sürülemez olarak üç bölgeye ayırmalıdır. | Elle hesaplanmış küçük örnekle birim testi. |
 | F7 | Üst eşik, belirsiz alan doğrulama bölümünün %10'unu geçmeyecek şekilde otomatik seçilmelidir. | Seçilen eşikte doğrulama bölümündeki belirsiz alan oranı raporlanır. |
 | F8 | Sistem IoU, tehlikeli hata, duyarlılık ve belirsiz alan oranını bütün bölüm ve her koşul için ayrı hesaplamalıdır. | Birim testleri ve koşul tablolarının toplamının bütün bölümle tutarlı olması. |
-| F9 | Sonuçlar için %95 güven aralıkları hesaplanmalıdır. | Blok önyükleme ile 1000 tekrar. |
+| F9 | Sonuçlar için %95 güven aralıkları hesaplanmalıdır. | Blok önyükleme ile 1.000 tekrar. |
 | F10 | Birden çok modelin olasılıkları birleştirilerek topluluk sonucu üretilebilmelidir. | Topluluk için aynı ölçütler hesaplanır. |
 | F11 | Model çıktısı video ve web sayfası üzerinde gösterilebilmelidir. | Demo videoları ve canlı deneme sayfası. |
 
@@ -56,7 +56,7 @@ Gereksinimleri öneri aşamasındaki hedeflerden ve çalışma sırasında ortay
 
 Akış dokuz adımdan oluşur:
 
-1. **Doğrulama:** Drive'a yüklenmiş veri seti 12 paket hâlinde tutulur. Her paketteki görüntü ve etiket dosyaları, veri setinin resmî torrent dosyasındaki SHA-1 özetleriyle karşılaştırılır.
+1. **Doğrulama:** Drive'a yüklenmiş veri seti 12 paket hâlinde tutulur. Her paketteki görüntü ve etiket dosyaları, veri setinin resmi torrent dosyasındaki SHA-1 özetleriyle karşılaştırılır.
 2. **Açma ve kayıtlara ayırma:** Paketler Colab'ın diskine açılır. Görüntülerin adı çekildiği anın zaman damgasıdır; art arda iki kare arasında 60 saniyeden uzun boşluk varsa yeni bir sürüş kaydı başlamış sayılır. Sonuç kayitlar.csv dosyasına yazılır.
 3. **Koşul etiketleri:** Her kayıt için hava ve ışık etiketi iki kişi tarafından ayrı ayrı yazılır, sonra birleştirilir (kosul_etiketleri.csv).
 4. **Eğitim:** Eğitim bölümündeki görüntülerle model eğitilir. Her epok ayrı bir süreçte çalışır ve sonunda durum Drive'a kaydedilir. Doğrulama IoU'su en yüksek olan ağırlıklar en_iyi.pt olarak saklanır.
@@ -92,7 +92,7 @@ Mimaride üç önemli tasarım kararı var. Bunların hepsi çalışma sırasın
 
 **Her işin ayrı süreçte çalışması:** İlk denemelerimizde eğitim ve değerlendirmeyi not defterinin içinde çalıştırdık; Colab'ın sistem belleği doldu ve not defteri çöktü. Bu yüzden her epok ve her 150 karelik değerlendirme parçası ayrı bir Python süreci olarak çalışıyor. Süreç bitince belleği tamamen boşalıyor.
 
-**Kaldığı yerden devam etme:** Ücretsiz Colab'ın bağlantısı sık sık koptu. Bu yüzden her epokun sonunda eğitimin durumu, her değerlendirme parçasının sonunda da sayımlar Drive'a kaydediliyor. Dosyalar önce geçici bir adla yazılıyor ve yazma bitince asıl adına çevriliyor; bağlantı yazma sırasında koparsa yarım dosya kalmıyor. Not defteri yeniden çalıştırıldığında biten epoklar ve parçalar atlanıyor.
+**Kaldığı yerden devam etme:** Colab'ın bağlantısı sık sık koptu. Bu yüzden her epokun sonunda eğitimin durumu, her değerlendirme parçasının sonunda da sayımlar Drive'a kaydediliyor. Dosyalar önce geçici bir adla yazılıyor ve yazma bitince asıl adına çevriliyor; bağlantı yazma sırasında koparsa yarım dosya kalmıyor. Not defteri yeniden çalıştırıldığında biten epoklar ve parçalar atlanıyor.
 
 **Olasılık haritası yerine sayım saklama:** Değerlendirmede 3438 karenin olasılık haritalarını saklamak, kare başına 1280×720 sayı olduğu için gigabaytlarca yer tutardı. Bunun yerine her kare için doğru ve yanlış piksellerin olasılıklarını (0,5; 1] aralığında 500 kutulu bir histograma sayıyoruz. Bu sayımlardan istenen her üst eşik için IoU, tehlikeli hata ve belirsiz alan yeniden hesaplanabiliyor; modeli tekrar çalıştırmak gerekmiyor. Bir eğitimin bütün sayımları yaklaşık 4 MB tutuyor. Bu yöntemin bir sınırlaması olarak, kutu genişliği 0,001 olduğu için çok yüksek eşiklerdeki küçük farklar ayırt edilemiyor (bkz. Bölüm 4).
 
@@ -113,7 +113,7 @@ Kullandığımız araçlar ve ne için kullandığımız Tablo 2.3'te verilmişt
 | Python 3 | Bütün kodlar |
 | PyTorch | Modellerin eğitimi ve çalıştırılması |
 | segmentation-models-pytorch | DeepLabV3+ modeli (MobileNetV2 gövdeli) |
-| PIDNet resmî kodu (GitHub) | PIDNet-S modeli ve ImageNet ön eğitimli ağırlıkları |
+| PIDNet resmi kodu (GitHub) | PIDNet-S modeli ve ImageNet ön eğitimli ağırlıkları |
 | ROD açık kaynak kodu (GitHub) ve EfficientSAM | ROD modelinin dondurulmuş gövdesi |
 | NumPy, SciPy | Sayımlar, ölçütler, bootstrap |
 | OpenCV, Pillow | Görüntü okuma, yeniden boyutlandırma, video yazma |

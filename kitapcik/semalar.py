@@ -54,12 +54,12 @@ def blok_sema():
     kutu(ax, 39, y, 21, 10, 'Ön işleme\n(küçültme,\nnormalizasyon)')
     kutu(ax, 68, y, 25, 14, 'Bölütleme modeli\nPIDNet-S / DeepLabV3+ /\nROD / Topluluk', kalin=True)
     kutu(ax, 98, y, 22, 10, 'Olasılık haritası\np (her piksel için\nsürülebilir olasılığı)')
-    kutu(ax, 129, y, 26, 16, 'Üç bölgeli karar\np ≤ 0,5 → sürülemez\n0,5 < p < e → belirsiz\np ≥ e → sürülebilir', 'karar')
+    kutu(ax, 129, y, 26, 16, 'Üç bölgeli karar\np ≤ 0,5 → sürülemez\n0,5 < p < t → belirsiz\np ≥ t → sürülebilir', 'karar')
     kutu(ax, 129, 10, 26, 10, 'Görselleştirme / araç\n(yeşil, sarı, kırmızı;\nyavaşla ya da dur)', 'cikti')
     ok(ax, 21, y, 28.5, y); ok(ax, 49.5, y, 55.5, y); ok(ax, 80.5, y, 87, y); ok(ax, 109, y, 116, y)
     ok(ax, 129, y - 8, 129, 15)
-    kutu(ax, 98, 10, 22, 10, 'Doğrulama bölümü\n(1245 kare)', 'veri')
-    ok(ax, 109, 10, 120, 28, 'üst eşik e\n(belirsiz ≤ %10)', dx=-9, dy=3)
+    kutu(ax, 98, 10, 22, 10, 'Doğrulama bölümü\n(1.245 kare)', 'veri')
+    ok(ax, 109, 10, 120, 28, 'üst eşik t\n(belirsiz ≤ %10)', dx=-9, dy=3)
     kutu(ax, 68, 10, 25, 10, 'Eğitilmiş ağırlıklar\n(en_iyi.pt)', 'veri')
     ok(ax, 68, 15, 68, 29)
     kaydet(fig, 'sekil_blok_sema.png')
@@ -79,7 +79,7 @@ def veri_akisi():
     ok(ax, 140, 77, 140, 66)
     # orta satir: egitim
     kutu(ax, 44, 56, 26, 12, '4. Eğitim\ncalistir.py egit\nmodeller.py, egitim.py\n(epok epok, devam eder)')
-    veri_deposu(ax, 14, 56, 22, 8, 'eğitim bölümü\n(8392 kare)')
+    veri_deposu(ax, 14, 56, 22, 8, 'eğitim bölümü\n(8.392 kare)')
     ok(ax, 25, 56, 31, 56)
     veri_deposu(ax, 78, 56, 24, 8, 'en_iyi.pt\n(model ağırlıkları)')
     ok(ax, 57, 56, 66, 56)
@@ -87,7 +87,7 @@ def veri_akisi():
     # alt satir: degerlendirme
     kutu(ax, 78, 34, 26, 12, '5. Değerlendirme\ncalistir.py parca\n(150 karelik parçalar,\nolasılık histogramı)')
     ok(ax, 78, 52, 78, 40)
-    veri_deposu(ax, 14, 34, 22, 8, 'doğrulama + test\n(1245 + 2193 kare)')
+    veri_deposu(ax, 14, 34, 22, 8, 'doğrulama + test\n(1.245 + 2.193 kare)')
     ok(ax, 25, 34, 65, 34)
     kutu(ax, 112, 34, 26, 12, '6. Rapor\ncalistir.py rapor\n(eşik seçimi, ölçütler,\nkoşul tabloları, hız)')
     ok(ax, 91, 34, 99, 34, 'sayımlar', dy=2.4)
@@ -165,10 +165,10 @@ def uml_moduller():
     tan = sinif(ax, 60, 37, 40, 'Tanim', ['+ boyut, epok, yığın', '+ öğrenme oranı'], ['+ ana_cikti(cikti)', '+ kaydedilen(model)'])
     rod = sinif(ax, 2, 37, 30, 'ROD «nn.Module»', ['- dondurulmuş gövde', '  (EfficientSAM)', '- çıktı ağı'], ['+ forward(x)'])
     dgr = sinif(ax, 2, 76, 36, '«modül» degerlendirme', ['KUTU = 500 (0,001 genişlik)'],
-                ['+ kare_say(olasılık, etiket)', '+ olcutler(toplam, üst_eşik)', '+ esik_sec(toplam, 0,10)',
+                ['+ kare_say(olasılık, etiket)', '+ olcutler(toplam, üst_eşik)', '+ esik_sec(t, en_fazla_belirsiz)',
                  '+ risk_kapsama(toplam)', '+ kosul_tablosu(...)'])
-    bs = sinif(ax, 122, 24, 36, '«modül» bootstrap', [], ['+ blok_uzunlugu(x, kayıt)', '+ ornekler(kayıt, L, 1000)',
-                                                       '+ aralik(değerler, 0,95)'])
+    bs = sinif(ax, 122, 24, 36, '«modül» bootstrap', [], ['+ blok_uzunlugu(x, kayıt)', '+ ornekler(kayıt, L, tekrar)',
+                                                       '+ aralik(değerler, güven)'])
     an = sinif(ax, 98, 13, 20, '«modül» analiz', [], ['+ main(kök)'])
     ax.text(108, an[1] - 1.8, '(degerlendirme ve bootstrap\'ı kullanır)', fontsize=5.8, color='#555555', style='italic', ha='center')
     ca = sinif(ax, 66, 13, 28, '«modül» canli', [], ['+ uygulama()', '+ video_isle(...)'])
@@ -201,13 +201,13 @@ def uml_etkinlik():
     kutu(ax, 76, 82, 18, 6, 'sürülemez', 'islem', kose=2.5)
     ok(ax, x + 13, 82, 67, 82, '[hayır]', dy=1.8)
     ok(ax, x, 77, x, 71, '[evet]', dx=4, dy=0)
-    eskenar(66, 'p ≥ e ?')
+    eskenar(66, 'p ≥ t ?')
     kutu(ax, 76, 66, 18, 6, 'belirsiz', 'karar', kose=2.5)
     ok(ax, x + 13, 66, 67, 66, '[hayır]', dy=1.8)
     ok(ax, x, 61, x, 55.5, '[evet]', dx=4, dy=0)
     kutu(ax, x, 52, 20, 6, 'sürülebilir', 'cikti', kose=2.5)
     ok(ax, x, 49, x, 44)
-    kutu(ax, x, 39, 40, 9, 'Etiketle karşılaştır: TP, FP, FN, TN\nve p değerlerini 500 kutulu\nhistograma ekle (kare_say)', kose=2.5)
+    kutu(ax, x, 39, 40, 9, 'Etiketle karşılaştır: DP, YP, YN, DN\nve p değerlerini 500 kutulu\nhistograma ekle (kare_say)', kose=2.5)
     for yy in (82, 66):                      # yan kutulardan saga cik, asagi in, karsilastirma kutusuna gir
         ax.plot([85, 92, 92], [yy, yy, 40], color=CIZGI, lw=0.9)
     ok(ax, 92, 40, 65.5, 40)

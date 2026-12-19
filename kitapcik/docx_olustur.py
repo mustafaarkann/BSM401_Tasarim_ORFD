@@ -32,24 +32,25 @@ def esc(s):
 
 # ---------------- kaynaklar ----------------
 
+# Sablondaki bicim: SOYAD, A., Baslik, Dergi, cilt:sayfa, yil.  Web kaynaklari: adres, Erişim Tarihi: gg.aa.yyyy
 ONERI_KAYNAK = {
-    1: 'Orman Genel Müdürlüğü, "2025 Yılı Kurumsal Mali Durum ve Beklentiler Raporu," Ankara, Türkiye, 2025. [Çevrim içi]. Erişim adresi: https://www.ogm.gov.tr/tr/e-kutuphanesitesi/KurumsalMaliDurumveBeklentilerRaporu/Kurumsal%20Mali%20Durum%20ve%20Beklentiler%20Raporu%202025.pdf (erişim tarihi: 17 Kasım 2026).',
-    2: 'F. Islam, M. M. Nabi, and J. E. Ball, "Off-Road Detection Analysis for Autonomous Ground Vehicles: A Review," Sensors, vol. 22, no. 21, Art. no. 8463, 2022, doi: 10.3390/s22218463.',
-    3: 'C. Zhong, B. Li, and T. Wu, "Off-Road Drivable Area Detection: A Learning-Based Approach Exploiting LiDAR Reflection Texture Information," Remote Sensing, vol. 15, no. 1, Art. no. 27, 2023, doi: 10.3390/rs15010027.',
-    4: 'C. Min et al., "ORFD: A Dataset and Benchmark for Off-Road Freespace Detection," in 2022 International Conference on Robotics and Automation (ICRA), 2022, pp. 2532-2538, doi: 10.1109/ICRA46639.2022.9812139.',
-    5: 'M. Wigness, S. Eum, J. G. Rogers, D. Han, and H. Kwon, "A RUGD Dataset for Autonomous Navigation and Visual Perception in Unstructured Outdoor Environments," in 2019 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2019, pp. 5000-5007, doi: 10.1109/IROS40897.2019.8968283.',
-    6: 'P. Jiang, P. Osteen, M. Wigness, and S. Saripalli, "RELLIS-3D Dataset: Data, Benchmarks and Analysis," in 2021 IEEE International Conference on Robotics and Automation (ICRA), 2021, pp. 1110-1116, doi: 10.1109/ICRA48506.2021.9561251.',
-    7: 'P. Mortimer, R. Hagmanns, M. Granero, T. Luettel, J. Petereit, and H.-J. Wuensche, "The GOOSE Dataset for Perception in Unstructured Environments," in 2024 IEEE International Conference on Robotics and Automation (ICRA), 2024, pp. 14838-14844, doi: 10.1109/ICRA57147.2024.10611298.',
-    8: 'T. Sun et al., "ROD: RGB-Only Fast and Efficient Off-Road Freespace Detection," in 2025 IEEE International Conference on Robotics and Automation (ICRA), 2025, pp. 9787-9793, doi: 10.1109/ICRA55743.2025.11127491.',
-    9: 'J.-H. Hwang, J. Bae, D.-W. Kim, Y. Lee, and S.-W. Seo, "From General Vision to Reliable Traversability Estimation: Adapting Vision Foundation Models for Unstructured Outdoor Environments," arXiv:2605.29565, 2026, doi: 10.48550/arXiv.2605.29565.',
-    10: 'C. Sakaridis, D. Dai, and L. Van Gool, "ACDC: The Adverse Conditions Dataset with Correspondences for Semantic Driving Scene Understanding," in 2021 IEEE/CVF International Conference on Computer Vision (ICCV), 2021, pp. 10745-10755, doi: 10.1109/ICCV48922.2021.01059.',
-    11: 'J. Xu, Z. Xiong, and S. P. Bhattacharyya, "PIDNet: A Real-Time Semantic Segmentation Network Inspired by PID Controllers," in 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2023, pp. 19529-19539, doi: 10.1109/CVPR52729.2023.01871.',
-    12: 'S. Sharma et al., "CaT: CAVS Traversability Dataset for Off-Road Autonomous Driving," IEEE Access, vol. 10, pp. 24759-24768, 2022, doi: 10.1109/ACCESS.2022.3154419.',
-    14: 'L.-C. Chen, Y. Zhu, G. Papandreou, F. Schroff, and H. Adam, "Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation," in Computer Vision - ECCV 2018, ser. Lecture Notes in Computer Science, vol. 11211, 2018, pp. 833-851, doi: 10.1007/978-3-030-01234-2_49.',
-    15: 'B. Lakshminarayanan, A. Pritzel, and C. Blundell, "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles," in Advances in Neural Information Processing Systems (NIPS 2017), vol. 30, 2017, pp. 6402-6413. [Çevrim içi]. Erişim adresi: https://proceedings.neurips.cc/paper_files/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html (erişim tarihi: 20 Kasım 2026).',
-    16: 'Y. Geifman and R. El-Yaniv, "Selective Classification for Deep Neural Networks," in Advances in Neural Information Processing Systems (NIPS 2017), vol. 30, 2017, pp. 4878-4887. [Çevrim içi]. Erişim adresi: https://proceedings.neurips.cc/paper_files/paper/2017/hash/4a8423d5e91fda00bb7e46540e2b0cf1-Abstract.html (erişim tarihi: 20 Kasım 2026).',
-    17: 'M. Oquab et al., "DINOv2: Learning Robust Visual Features without Supervision," Transactions on Machine Learning Research, 2024. [Çevrim içi]. Erişim adresi: https://openreview.net/forum?id=a68SUt6zFt (erişim tarihi: 17 Kasım 2026).',
-    18: 'D. Hendrycks et al., "Scaling Out-of-Distribution Detection for Real-World Settings," in Proceedings of the 39th International Conference on Machine Learning (ICML), ser. Proceedings of Machine Learning Research, vol. 162, 2022, pp. 8759-8773. [Çevrim içi]. Erişim adresi: https://proceedings.mlr.press/v162/hendrycks22a.html (erişim tarihi: 20 Kasım 2026).',
+    1: 'ORMAN GENEL MÜDÜRLÜĞÜ, 2025 Yılı Kurumsal Mali Durum ve Beklentiler Raporu, Ankara, 2025. https://www.ogm.gov.tr/tr/e-kutuphanesitesi/KurumsalMaliDurumveBeklentilerRaporu/Kurumsal%20Mali%20Durum%20ve%20Beklentiler%20Raporu%202025.pdf, Erişim Tarihi: 17.11.2026.',
+    2: 'ISLAM, F., NABI, M. M., BALL, J. E., Off-Road Detection Analysis for Autonomous Ground Vehicles: A Review, Sensors, 22(21):8463, 2022.',
+    3: 'ZHONG, C., LI, B., WU, T., Off-Road Drivable Area Detection: A Learning-Based Approach Exploiting LiDAR Reflection Texture Information, Remote Sensing, 15(1):27, 2023.',
+    4: 'MIN, C., vd., ORFD: A Dataset and Benchmark for Off-Road Freespace Detection, 2022 International Conference on Robotics and Automation (ICRA), 2532–2538, 2022.',
+    5: 'WIGNESS, M., EUM, S., ROGERS, J. G., HAN, D., KWON, H., A RUGD Dataset for Autonomous Navigation and Visual Perception in Unstructured Outdoor Environments, 2019 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 5000–5007, 2019.',
+    6: 'JIANG, P., OSTEEN, P., WIGNESS, M., SARIPALLI, S., RELLIS-3D Dataset: Data, Benchmarks and Analysis, 2021 IEEE International Conference on Robotics and Automation (ICRA), 1110–1116, 2021.',
+    7: 'MORTIMER, P., HAGMANNS, R., GRANERO, M., LUETTEL, T., PETEREIT, J., WUENSCHE, H.-J., The GOOSE Dataset for Perception in Unstructured Environments, 2024 IEEE International Conference on Robotics and Automation (ICRA), 14838–14844, 2024.',
+    8: 'SUN, T., vd., ROD: RGB-Only Fast and Efficient Off-Road Freespace Detection, 2025 IEEE International Conference on Robotics and Automation (ICRA), 9787–9793, 2025.',
+    9: 'HWANG, J.-H., BAE, J., KIM, D.-W., LEE, Y., SEO, S.-W., From General Vision to Reliable Traversability Estimation: Adapting Vision Foundation Models for Unstructured Outdoor Environments, arXiv:2605.29565, 2026.',
+    10: 'SAKARIDIS, C., DAI, D., VAN GOOL, L., ACDC: The Adverse Conditions Dataset with Correspondences for Semantic Driving Scene Understanding, 2021 IEEE/CVF International Conference on Computer Vision (ICCV), 10745–10755, 2021.',
+    11: 'XU, J., XIONG, Z., BHATTACHARYYA, S. P., PIDNet: A Real-Time Semantic Segmentation Network Inspired by PID Controllers, 2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 19529–19539, 2023.',
+    12: 'SHARMA, S., vd., CaT: CAVS Traversability Dataset for Off-Road Autonomous Driving, IEEE Access, 10:24759–24768, 2022.',
+    14: 'CHEN, L.-C., ZHU, Y., PAPANDREOU, G., SCHROFF, F., ADAM, H., Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation, Computer Vision – ECCV 2018, Lecture Notes in Computer Science, 11211:833–851, 2018.',
+    15: 'LAKSHMINARAYANAN, B., PRITZEL, A., BLUNDELL, C., Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles, Advances in Neural Information Processing Systems, 30:6402–6413, 2017.',
+    16: 'GEIFMAN, Y., EL-YANIV, R., Selective Classification for Deep Neural Networks, Advances in Neural Information Processing Systems, 30:4878–4887, 2017.',
+    17: 'OQUAB, M., vd., DINOv2: Learning Robust Visual Features without Supervision, Transactions on Machine Learning Research, 2024. https://openreview.net/forum?id=a68SUt6zFt, Erişim Tarihi: 17.11.2026.',
+    18: 'HENDRYCKS, D., vd., Scaling Out-of-Distribution Detection for Real-World Settings, Proceedings of the 39th International Conference on Machine Learning (ICML), Proceedings of Machine Learning Research, 162:8759–8773, 2022.',
 }
 
 
@@ -78,11 +79,10 @@ def atif_sirasi(metinler):
 
 
 def atiflari_degistir(t, harita):
-    def aralik(m):
-        a = harita[int(m.group(1))]; b = harita[int(m.group(2))]
-        return f'[{a}]-[{b}]'
-    t = re.sub(r'\[(\d+)\]-\[(\d+)\]', aralik, t)
-    return re.sub(r'\[(\d+)\]', lambda m: f'[{harita[int(m.group(1))]}]', t)
+    def degistir(m):            # [a] ya da [a]-[b] tek geciste (ayni sayi iki kez donusmesin)
+        a = harita[int(m.group(1))]
+        return f'[{a}]-[{harita[int(m.group(2))]}]' if m.group(2) else f'[{a}]'
+    return re.sub(r'\[(\d+)\](?:-\[(\d+)\])?', degistir, t)
 
 
 # ---------------- satir ici bicim ----------------
@@ -132,12 +132,88 @@ def baslik_yazisi(tur, bolum_no, sira, metin):
     """Şekil/Tablo başlığı: Word alanlarıyla numaralanır (listeler için)."""
     return ('<w:p><w:pPr><w:pStyle w:val="ResimYazs"/><w:keepNext w:val="' + ('1' if tur == 'Tablo' else '0') + '"/>'
             '<w:jc w:val="center"/></w:pPr>'
-            f'<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">{tur} </w:t></w:r>'
-            + alan('STYLEREF 1 \\s', str(bolum_no)).replace('<w:r>', '<w:r><w:rPr><w:b/></w:rPr>')
-            + '<w:r><w:rPr><w:b/></w:rPr><w:t>.</w:t></w:r>'
-            + alan(f'SEQ {tur} \\* ARABIC \\s 1', str(sira)).replace('<w:r>', '<w:r><w:rPr><w:b/></w:rPr>')
-            + '<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">. </w:t></w:r>'
+            f'<w:r><w:t xml:space="preserve">{tur} </w:t></w:r>'
+            + alan('STYLEREF 1 \\s', str(bolum_no))
+            + '<w:r><w:t>.</w:t></w:r>'
+            + alan(f'SEQ {tur} \\* ARABIC \\s 1', str(sira))
+            + '<w:r><w:t xml:space="preserve">. </w:t></w:r>'
             + satir_ici(metin) + '</w:p>')
+
+
+# ---------------- denklemler (Word denklem nesnesi, OMML) ----------------
+
+M = 'http://schemas.openxmlformats.org/officeDocument/2006/math'
+_MF = '<w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr>'
+
+
+def mr(t, duz=False):
+    """denklem metni; duz=True ise italik olmayan (kisaltmalar, sayilar, isaretler)"""
+    return (f'<m:r>{"<m:rPr><m:sty m:val=\"p\"/></m:rPr>" if duz else ""}{_MF}<m:t xml:space="preserve">{esc(t)}</m:t></m:r>')
+
+
+def md_(t):
+    return mr(t, True)
+
+
+def kesir(pay, payda):
+    return f'<m:f><m:num>{pay}</m:num><m:den>{payda}</m:den></m:f>'
+
+
+def alt(taban, indis):
+    return f'<m:sSub><m:e>{taban}</m:e><m:sub>{indis}</m:sub></m:sSub>'
+
+
+def ust(taban, us):
+    return f'<m:sSup><m:e>{taban}</m:e><m:sup>{us}</m:sup></m:sSup>'
+
+
+def parantez(ic):
+    return f'<m:d><m:e>{ic}</m:e></m:d>'
+
+
+DENKLEMLER = {
+    'lr': alt(mr('η'), mr('k')) + md_(' = ') + alt(mr('η'), md_('0')) + md_(' · ')
+          + ust(parantez(md_('1 − ') + kesir(mr('k'), mr('K'))), md_('0,9')),
+    'iou': md_('IoU = ') + kesir(md_('DP'), md_('DP + YP + YN')),
+    'th': md_('TH = ') + kesir(md_('YP'), md_('DP + YP')),
+    'duy': md_('Duyarlılık = ') + kesir(md_('DP'), md_('DP + YN')),
+    'bao': md_('BAO = ') + kesir(mr('B'), mr('N')),
+    'azalma': md_('Azalma = 1 − ') + kesir(alt(md_('TH'), md_('3')), alt(md_('TH'), md_('2'))),
+    'hiz': alt(mr('h'), mr('t')) + md_(' = ') + kesir(md_('1'), kesir(md_('1'), alt(mr('h'), md_('1'))) + md_(' + ')
+                                                    + kesir(md_('1'), alt(mr('h'), md_('2'))) + md_(' + ')
+                                                    + kesir(md_('1'), alt(mr('h'), md_('3')))),
+    'temkin': mr('t') + md_(' = 1 − 0,5 · ') + ust(md_('10'), md_('−') + mr('s')),
+    'enerji': mr('E') + md_(' = ') + mr('P') + md_(' · ') + mr('T'),
+}
+
+
+def denklem(anahtar, bolum_no, sira):
+    """ortada denklem, sagda kalin numara: (3.1)"""
+    return (f'<w:p><w:pPr><w:pStyle w:val="AnaParagrafYaziStiliSau"/><w:keepLines/>'
+            f'<w:tabs><w:tab w:val="center" w:pos="{METIN_GENISLIGI // 2}"/><w:tab w:val="right" w:pos="{METIN_GENISLIGI}"/></w:tabs>'
+            f'<w:spacing w:before="60" w:after="60"/><w:ind w:left="0" w:firstLine="0"/><w:jc w:val="left"/></w:pPr>'
+            f'<w:r><w:tab/></w:r><m:oMath>{DENKLEMLER[anahtar]}</m:oMath><w:r><w:tab/></w:r>'
+            f'<w:r><w:rPr><w:b/><w:bCs/></w:rPr><w:t>({bolum_no}.{sira})</w:t></w:r></w:p>')
+
+
+# ---------------- kaynak tablosu (sablondaki gibi: kenarliksiz, 3 sutun; ilk sutun iki basamakli numaraya gore 720 twip) ----------------
+
+def kaynak_tablosu(kaynaklar):
+    rpr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr>'
+    def hucre(gen, jc, icerik):
+        return (f'<w:tc><w:tcPr><w:tcW w:w="{gen}" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:spacing w:after="120" w:line="240" w:lineRule="auto"/>'
+                f'<w:jc w:val="{jc}"/></w:pPr>{icerik}</w:p></w:tc>')
+    xml = ['<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/><w:tblInd w:w="108" w:type="dxa"/><w:tblBorders>'
+           + ''.join(f'<w:{k} w:val="nil"/>' for k in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'))
+           + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblLook w:val="01E0"/></w:tblPr>'
+           '<w:tblGrid><w:gridCol w:w="720"/><w:gridCol w:w="239"/><w:gridCol w:w="7369"/></w:tblGrid>']
+    for i, k in enumerate(kaynaklar, 1):
+        xml.append('<w:tr><w:trPr><w:cantSplit/></w:trPr>'
+                   + hucre(720, 'right', f'<w:r>{rpr}<w:t>[{i}]</w:t></w:r>')
+                   + hucre(239, 'left', '')
+                   + hucre(7369, 'both', f'<w:r>{rpr}<w:t xml:space="preserve">{esc(k)}</w:t></w:r>') + '</w:tr>')
+    xml.append('</w:tbl>')
+    return ''.join(xml)
 
 
 # ---------------- tablo ----------------
@@ -165,6 +241,11 @@ def tablo(satirlar, kenarlik=True, yazi=20, baslik_satiri=True, stil=None, genis
     n = max(len(s) for s in satirlar)
     satirlar = [s + [''] * (n - len(s)) for s in satirlar]
     if genislikler is None:
+        # cok sutunlu tablolarda en uzun kelimeler sigmiyorsa (kelime bolunmesin diye) yaziyi kucult
+        temiz = lambda h: re.sub(r'[*`]', '', h)
+        while yazi > 16 and sum(max(max((len(k) for k in temiz(s[j]).split()), default=1) * 5.0 * yazi + 220 for s in satirlar)
+                                for j in range(n)) > METIN_GENISLIGI:
+            yazi -= 2
         genislikler = sutun_genislikleri(satirlar, yazi)
     kb = ('<w:tblBorders>' + ''.join(f'<w:{k} w:val="single" w:sz="4" w:space="0" w:color="auto"/>'
                                      for k in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV')) + '</w:tblBorders>') if kenarlik else \
@@ -174,6 +255,9 @@ def tablo(satirlar, kenarlik=True, yazi=20, baslik_satiri=True, stil=None, genis
            '<w:tblLook w:val="04A0" w:firstRow="1" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr><w:tblGrid>']
     xml += [f'<w:gridCol w:w="{g}"/>' for g in genislikler]
     xml.append('</w:tblGrid>')
+    veri = satirlar[1:] if baslik_satiri else satirlar
+    ortali = [baslik_satiri and kenarlik and all(len(re.sub(r'[*`]', '', s[j]).strip()) <= 12 for s in veri)
+              for j in range(n)]
     for i, s in enumerate(satirlar):
         tr = '<w:trPr><w:cantSplit/>' + ('<w:tblHeader/>' if i == 0 and baslik_satiri else '') + '</w:trPr>'
         xml.append('<w:tr>' + tr)
@@ -184,7 +268,7 @@ def tablo(satirlar, kenarlik=True, yazi=20, baslik_satiri=True, stil=None, genis
             stil_xml = f'<w:pStyle w:val="{stil}"/>' if stil else ''
             # kisa tablolar sayfada bolunmesin; uzunlarda en azindan ilk iki satir birlikte kalsin
             kn = '<w:keepNext/>' if (i < len(satirlar) - 1 and len(satirlar) <= 16) or i < 2 else ''
-            ppr = f'<w:pPr>{stil_xml}{kn}<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr>'
+            ppr = f'<w:pPr>{stil_xml}{kn}<w:spacing w:before="20" w:after="20" w:line="240" w:lineRule="auto"/><w:jc w:val="{'center' if ortali[j] else 'left'}"/></w:pPr>'
             xml.append(f'<w:tc><w:tcPr><w:tcW w:w="{genislikler[j]}" w:type="dxa"/>'
                        + ('<w:shd w:val="clear" w:color="auto" w:fill="E7E6E6"/>' if i == 0 and baslik_satiri and kenarlik else '')
                        + f'<w:vAlign w:val="center"/></w:tcPr><w:p>{ppr}{satir_ici(h.strip(), rpr)}</w:p></w:tc>')
@@ -273,7 +357,7 @@ def liste_paragrafi(metin, num_id, seviye):
 def bolum_xml(md, bolum_no, resimler, listeler, harita):
     satirlar = atiflari_degistir(md, harita).splitlines()
     xml = []
-    sekil_no = tablo_no = 0
+    sekil_no = tablo_no = denklem_no = 0
     i = 0
     ilk_paragraf = False
     bekleyen_tablo_basligi = None
@@ -284,7 +368,7 @@ def bolum_xml(md, bolum_no, resimler, listeler, harita):
             continue
         if s.startswith('# '):
             baslik = re.sub(r'^#\s+BÖLÜM\s+\d+\.\s*', '', s).strip()
-            xml.append(f'<w:p><w:pPr><w:pStyle w:val="Balk1"/></w:pPr>{satir_ici(baslik)}</w:p>')
+            xml.append(f'<w:p><w:pPr><w:pStyle w:val="Balk1"/><w:ind w:left="1418" w:hanging="1418"/></w:pPr>{satir_ici(baslik)}</w:p>')
             xml += [bos('BaslikBosluklari'), bos('BaslikBosluklari')]
             ilk_paragraf = True
             i += 1
@@ -295,6 +379,13 @@ def bolum_xml(md, bolum_no, resimler, listeler, harita):
             if xml and not xml[-1].startswith('<w:p><w:pPr><w:pStyle w:val="BaslikBosluklari"/>'):
                 pass
             xml.append(f'<w:p><w:pPr><w:pStyle w:val="{stil}"/></w:pPr>{satir_ici(m.group(2).strip())}</w:p>')
+            xml.append(bos())
+            i += 1
+            continue
+        m = re.match(r'^\{\{denklem:(\w+)\}\}$', s.strip())
+        if m:
+            denklem_no += 1
+            xml.append(denklem(m.group(1), bolum_no, denklem_no))
             xml.append(bos())
             i += 1
             continue
@@ -454,6 +545,11 @@ def tutanak_doldur(cocuklar):
             r.find('w:t', NS).text = ' Doç. Dr. İsmail ÖZTEL'
             r.find('w:t', NS).set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
             e.append(r)
+        if m.startswith('KONU') and e.tag == w('p'):
+            r = copy.deepcopy(e.findall('w:r', NS)[-1])
+            r.find('w:t', NS).text = ' Belirsizlik Tabanlı Sürülebilir Alan Tespiti: Arazide Tek Kameranın Hava ve Işık Koşullarına Göre Analizi'
+            r.find('w:t', NS).set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+            e.append(r)
         if m.startswith('ÖĞRENCİLER'):
             r = copy.deepcopy(e.findall('w:r', NS)[-1])
             r.find('w:t', NS).text = ' B231210089 / Mustafa ARKAN, B231210083 / Murat Haktan BALIM'
@@ -478,6 +574,8 @@ def main():
     # tutanak: sondan ikinci "BSM 401 BİLGİSAYAR MÜHENDİSLİĞİ TASARIMI" basligindan son sectPr'ye kadar
     bsm = [i for i, e in enumerate(cocuklar) if metin(e).strip() == 'BSM 401 BİLGİSAYAR MÜHENDİSLİĞİ TASARIMI']
     tutanak = cocuklar[bsm[-1]:-1]
+    for e in tutanak:                   # once talimat kutulari (KONU satiri da bir kutu iceriyor)
+        talimat_kutularini_sil(e)
     tutanak = [e for e in tutanak if 'Burayı çıktı almadan önce siliniz' not in metin(e) and 'Tutanağı:' not in metin(e)]
     tutanak_doldur(tutanak)
 
@@ -515,7 +613,7 @@ def main():
     oz = paragraflar(on['ÖZET'])
     ak = re.sub(r'^\*\*Anahtar kelimeler:\*\*\s*', '', oz[0])
     yeni.append('<w:p><w:pPr><w:pStyle w:val="AnahtarKelimelerYaziStili"/></w:pPr>'
-                '<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Anahtar kelimeler: </w:t></w:r>' + satir_ici(ak) + '</w:p>')
+                '<w:r><w:t xml:space="preserve">Anahtar kelimeler: </w:t></w:r>' + satir_ici(ak) + '</w:p>')
     yeni.append(bos('OzetYaziStiliSau'))
     for p in oz[1:]:
         yeni += [paragraf(p, 'OzetYaziStiliSau'), bos('OzetYaziStiliSau')]
@@ -525,17 +623,16 @@ def main():
     # ---- bolumler (her biri ayri sayfa bolumu, ilki sayfa 1'den baslar) ----
     for k, md in enumerate(md_bolumler):
         yeni += bolum_xml(md, k + 1, resimler, listeler, harita)
+        if k == len(md_bolumler) - 1:   # son bolum: kaynaklar ayni sayfa bolumunde, yeni sayfada
+            yeni.append(sayfa_sonu())
+            continue
         s = copy.deepcopy(sectlar[2] if k == 0 else sectlar[3])
         yeni.append(f'<w:p><w:pPr>{etree.tostring(s).decode()}</w:pPr></w:p>')
 
     # ---- kaynaklar ----
     yeni.append(ilk_sayfa_basligi('KAYNAKLAR'))
-    yeni += [bos()]
-    for eski, yeni_no in sorted(harita.items(), key=lambda x: x[1]):
-        yeni.append('<w:p><w:pPr><w:pStyle w:val="AnaParagrafYaziStiliSau"/><w:tabs><w:tab w:val="left" w:pos="567"/></w:tabs>'
-                    '<w:spacing w:after="120" w:line="240" w:lineRule="auto"/><w:ind w:left="567" w:hanging="567"/><w:jc w:val="left"/></w:pPr>'
-                    f'<w:r><w:t xml:space="preserve">[{yeni_no}]</w:t></w:r><w:r><w:tab/></w:r>'
-                    f'<w:r><w:t xml:space="preserve">{esc(KAYNAK[eski])}</w:t></w:r></w:p>')
+    yeni += [bos(), bos(), bos()]
+    yeni.append(kaynak_tablosu([KAYNAK[eski] for eski, _ in sorted(harita.items(), key=lambda x: x[1])]))
     yeni.append(sayfa_sonu())
 
     # ---- ekler ----
@@ -549,7 +646,7 @@ def main():
     with open(os.path.join(ANA, 'veri', 'kosul_etiketleri.csv'), encoding='utf-8-sig') as f:
         satir = [[r['kayit'], ad[r['bolum']], r['kare'], ad[r['hava']], ad[r['isik']]] for r in csv.DictReader(f, delimiter=';')]
     yeni.append('<w:p><w:pPr><w:pStyle w:val="ResimYazs"/><w:keepNext/><w:jc w:val="center"/></w:pPr>'
-                '<w:r><w:rPr><w:b/></w:rPr><w:t xml:space="preserve">Tablo A.1. </w:t></w:r>' + satir_ici('Sürüş kayıtları ve koşul etiketleri') + '</w:p>')
+                '<w:r><w:t xml:space="preserve">Tablo A.1. </w:t></w:r>' + satir_ici('Sürüş kayıtları ve koşul etiketleri') + '</w:p>')
     yeni.append(tablo([['Kayıt', 'Bölüm', 'Kare', 'Hava', 'Işık']] + satir, genislikler=[1300, 1700, 1100, 1900, METIN_GENISLIGI - 6000]))
     yeni += [bos(), paragraf('**EK B: Kod deposu**', ppr_ek='<w:keepNext/>'), paragraf('', ppr_ek='<w:keepNext/>'),
              paragraf('Çalışmanın bütün kodu, Colab not defterleri, koşul etiketleri, sonuç tabloları ve bu kitapçığın taslakları herkese açık olarak şu adrestedir:'),
@@ -564,7 +661,7 @@ def main():
     yeni.append(sayfa_sonu())
 
     kok = ('<kok xmlns:w="%s" xmlns:r="%s" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
-           'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' % (W, R))
+           'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:m="%s">' % (W, R, M))
     parca = etree.fromstring(kok + ''.join(yeni) + '</kok>')
     for e in list(parca):
         govde.append(e)

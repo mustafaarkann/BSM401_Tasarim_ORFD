@@ -59,9 +59,9 @@ Koşul etiketlemesinde iki etiketleyicinin birbirinden bağımsız çalışması
 
 ## 5.3. Maliyet ve Enerji Analizi
 
-### 5.3.1. Donanım ve hizmet maliyeti
+### 5.3.1. Proje sırasındaki donanım ve hizmet maliyeti
 
-Projede yeni bir donanım satın almadık. Analiz, grafik ve testler için kendi dizüstü bilgisayarlarımızı kullandık. Eğitim ve değerlendirme için Google Colab'ı ücretsiz olarak kullandık. Colab'da GPU kullanımı "compute unit" adlı birimlerle ölçülüyor; NVIDIA T4 GPU saatte yaklaşık 1,32 birim harcıyor. Kullanımımızı bu birimlerle izledik.
+Projede yeni bir donanım satın almadık. Analiz, grafik ve testler için kendi dizüstü bilgisayarlarımızı kullandık. Eğitim ve değerlendirme için Google Colab'ı kullandık. Colab'da GPU kullanımı "compute unit" (işlem birimi) adlı birimlerle ölçülüyor. Bu birimlerden öğrenci kampanyası kapsamında ücretsiz yararlandık. NVIDIA T4 GPU saatte yaklaşık 1,32 birim harcıyor. Kullanımımızı bu birimlerle izledik.
 
 GPU kullanımını eğitim kayıtlarındaki sürelerden tahmin ettik (Tablo 5.3).
 
@@ -75,7 +75,7 @@ GPU kullanımını eğitim kayıtlarındaki sürelerden tahmin ettik (Tablo 5.3)
 | Veri hazırlama, denemeler ve hata ayıklama | 2 | 2,5 |
 | **Toplam** | **≈ 22** | **≈ 29** |
 
-Projede parasal bir harcama yapmadık: Colab'ı ücretsiz kullandık, Drive'da ek ücretli depolamaya ihtiyaç duymadık.
+Projede parasal bir harcama yapmadık: Colab'ın işlem birimlerinden öğrenci kampanyasıyla ücretsiz yararlandık, Drive için de ek bir ücret ödemedik.
 
 Önerideki ön hesapta bütün deneyler için yaklaşık 300 GPU saati öngörmüştük. Gerçekte bunun onda birinden azını kullandık. Farkın nedenleri:
 - Eğitim sayısı 9'dan 5'e indi.
@@ -83,23 +83,66 @@ Projede parasal bir harcama yapmadık: Colab'ı ücretsiz kullandık, Drive'da e
 - Karma hassasiyet kullanıldı.
 - Değerlendirme bir kez yapılıp sayımlar saklandığı için hiçbir model yeniden çalıştırılmadı (Bölüm 3.6).
 
-### 5.3.2. Enerji tüketimi
+### 5.3.2. Araç üzerinde kullanım için donanım maliyeti
 
-NVIDIA T4'ün en yüksek güç tüketimi 70 W. Yaklaşık 22 saatlik kullanım için GPU'nun tükettiği enerjinin üst sınırı şöyle hesaplanıyor:
+Projede bir araç donanımı kurmadık. Yine de sistemin bir araçta çalışması için gereken donanımın maliyetini, üreticilerin ve satıcıların yayımladığı fiyatlarla hesapladık. Araç üzerinde kullanım için gömülü bir GPU bilgisayarı olarak NVIDIA Jetson Orin Nano 8GB'ı, kamera olarak da bu bilgisayarla uyumlu bir IMX219 kamera modülünü örnek aldık. Bu donanımda modellerimizi denemediğimiz için seçim yalnızca maliyet ve enerji hesabı içindir.
 
-22 saat × 0,07 kW ≈ **1,5 kWh**
+İki durumu karşılaştırdık:
+- **Prototip (tek adet):** Modül, taşıyıcı kart ve güç adaptörünü birlikte içeren geliştirme kiti kullanılır.
+- **Adetli seri üretim (1.000 adet ve üzeri):** Modül ayrı alınır, bir taşıyıcı kart üzerine takılır.
 
-Sunucunun işlemcisi, belleği ve soğutması bu hesaba dahil değil. Bunlarla birlikte gerçek tüketim birkaç katı olabilir. Yine de bu değer, bir evin günlük elektrik tüketiminden düşük bir mertebede.
+Fiyatlar Tablo 5.4'te verilmiştir. Bütün fiyatlar ABD doları cinsinden, vergi ve kargo hariçtir.
 
-Araç üzerinde kullanım açısından önemli olan çalışma anındaki enerji. Bunun için hafif modellerin değeri öne çıkıyor:
-- DeepLabV3+ saniyede 102,8 görüntü işliyor. 30 kare/sn'lik bir kamera için GPU'nun ancak üçte birinden azını kullanıyor.
-- ROD aynı iş için tek bir T4'ün altı katı işlem gücüne ihtiyaç duyuyor.
+**Tablo 5.4.** Araç üzerinde kullanım için donanım maliyeti (birim başına, ABD doları)
+
+| Bileşen | Prototip (1 adet) | Seri üretim (1.000+ adet) | Kaynak |
+|---|---|---|---|
+| Jetson Orin Nano Super geliştirme kiti (modül + taşıyıcı kart + adaptör) | 399 | – | [27] |
+| Jetson Orin Nano 8GB modülü | – | 399 | [27] |
+| Taşıyıcı kart (Seeed reComputer Super J401) | – | 159 | [28] |
+| Kamera modülü (Arducam IMX219, Jetson Orin uyumlu) | 19,95 | 19,95 | [29] |
+| **Toplam** | **≈ 419** | **≈ 578** | |
+
+Tabloda ilk bakışta beklenmeyen bir sonuç var: seri üretimde birim maliyet prototipten yüksek çıkıyor. Bunun nedeni geliştirme kitinin, içindeki modülün tek başına satış fiyatıyla aynı fiyattan satılması. Seri üretimde ise taşıyıcı kart ayrıca alınmak zorunda. Seri üretimdeki fiyatlar için şunlara dikkat etmek gerekiyor:
+- Modül fiyatı NVIDIA'nın 1.000 adet ve üzeri alımlar için önerdiği fiyattır [27].
+- Taşıyıcı kart ve kamera için toplu alım fiyatı bulamadık. Tabloda tek adet fiyatlarını kullandık, bu yüzden bu iki kalem seri üretimde daha düşük olabilir.
+- Seri üretimde maliyeti düşürmenin asıl yolu, yalnızca gereken bağlantıları içeren özel bir taşıyıcı kart tasarlamak ya da daha ucuz olan 4GB modülü (1.000+ adette 349 dolar [27]) kullanmaktır. Hafif modellerimiz için 4GB belleğin yetip yetmediği denenmelidir.
+- Kutu, kablo, depolama birimi ve araca montaj giderleri tabloya dahil değildir.
+
+### 5.3.3. Enerji analizi
+
+**Eğitim sırasındaki enerji.** Bir cihazın tükettiği enerji, ortalama gücüyle çalışma süresinin çarpımıdır:
+
+{{denklem:enerji}}
+
+Burada E enerjiyi (kWh), P ortalama gücü (kW), T ise çalışma süresini (saat) gösterir. NVIDIA T4'ün güç değeri 70 W'tır [30]. Yaklaşık 22 saatlik kullanım için GPU'nun tükettiği enerjinin üst sınırı E = 0,07 kW × 22 saat ≈ 1,5 kWh olur. Sunucunun işlemcisi, belleği ve soğutması bu hesaba dahil değil. Bunlarla birlikte gerçek tüketim birkaç katı olabilir. Yine de bu değer, bir evin günlük elektrik tüketiminden düşük bir mertebede.
+
+**Araç üzerinde çalışma sırasındaki enerji.** Araç üzerinde önemli olan, sistemin çalışırken harcadığı güç. Jetson Orin Nano 8GB'ın NVIDIA tarafından tanımlanmış güç modları var. Her mod, modülün harcayabileceği en yüksek gücü (güç bütçesini) sınırlıyor: 7 W, 15 W ve 25 W [31]. Bu modları kullanarak sistemi dört durumda inceledik (Tablo 5.5):
+- **Uyku:** Araç dururken sistem askıya alınır (Jetson'da "SC7" derin uyku durumu). NVIDIA'nın belgelerinde Orin Nano için bu durumun güç değerini bulamadık [32]. Bu yüzden tabloya bir sayı yazmadık.
+- **Minimum:** Modül en düşük güç modunda (7 W) çalışır.
+- **Aktif:** Modül varsayılan 15 W modunda çalışır. Normal sürüş sırasında beklenen durum budur.
+- **Maksimum:** Modül 25 W modunda, en yüksek hızda çalışır.
+
+**Tablo 5.5.** Jetson Orin Nano 8GB'ın güç modlarına göre enerji tüketimi (üst sınır)
+
+| Durum | Güç bütçesi (W) | 1 saatlik enerji (Wh) | 30 kare/sn'de kare başına enerji (J) |
+|---|---|---|---|
+| Uyku (SC7) | Bilinmiyor | – | – |
+| Minimum | 7 | 7 | 0,23 |
+| Aktif | 15 | 15 | 0,50 |
+| Maksimum | 25 | 25 | 0,83 |
+
+Kare başına enerjiyi güç bütçesini saniyedeki kare sayısına bölerek bulduk (örneğin 15 W / 30 kare/sn = 0,5 J). Tablodaki değerler ölçüm değil, güç bütçesine göre hesaplanmış üst sınırlardır. Modellerimizi Jetson'da çalıştırmadığımız için seçilen modda 30 kare/sn hıza ulaşılıp ulaşılamayacağını bilmiyoruz. Kamera ve taşıyıcı kartın tüketimi de tabloya dahil değildir.
+
+Bu hesap, hafif modellerin araç üzerindeki değerini de gösteriyor:
+- DeepLabV3+ T4'te saniyede 102,8 görüntü işliyor. 30 kare/sn'lik bir kamera için GPU'nun ancak üçte birinden azını kullanıyor. Bu pay, daha düşük güç modlarında çalışabilmek için bir yedek sağlıyor.
+- ROD aynı iş için tek bir T4'ün altı katı işlem gücüne ihtiyaç duyuyor. Bu yüzden gömülü bir bilgisayarda gerçek zamanlı çalışması beklenmiyor.
 
 ## 5.4. Değişiklik Yönetimi
 
-Çalışma sırasında önerideki plandan bazı noktalarda ayrıldık. Her değişikliği karar anında not ettik. Değişiklikler, nedenleri ve sonuçlara etkileri Tablo 5.4'te verilmiştir.
+Çalışma sırasında önerideki plandan bazı noktalarda ayrıldık. Her değişikliği karar anında not ettik. Değişiklikler, nedenleri ve sonuçlara etkileri Tablo 5.6'da verilmiştir.
 
-**Tablo 5.4.** Plandan yapılan değişiklikler
+**Tablo 5.6.** Plandan yapılan değişiklikler
 
 | No | Planlanan | Gerçekleşen | Neden | Sonuçlara etkisi |
 |---|---|---|---|---|
@@ -117,7 +160,7 @@ Araç üzerinde kullanım açısından önemli olan çalışma anındaki enerji.
 
 Değişikliklerin hiçbiri araştırma sorularını ya da hipotezleri değiştirmedi. En önemli etkiler D2 ve D4'ten geliyor:
 - **D2:** Test bölümünde karlı hava ve alacakaranlık yok. Bu yüzden bu koşullardaki başarı hakkında söyleyebileceklerimiz tek bir doğrulama kaydına dayanıyor.
-- **D4:** Eğitim sayısı azaldı. Bu yüzden özellikle hafif modelin tohumlar arasındaki büyük farkı (test IoU'sunda 3,8 puan) iki değere dayanıyor.
+- **D4:** Eğitim sayısı azaldı. Bu yüzden özellikle hafif modelin tohumlar arasındaki büyük farkı (test IoU'sunda 3,9 puan) iki değere dayanıyor.
 
 İki konuyu da Bölüm 6'da gelecek çalışma olarak önerdik.
 
@@ -128,7 +171,7 @@ Değişikliklerin hiçbiri araştırma sorularını ya da hipotezleri değiştir
 Çalışmanın ticari karşılığı, arazi araçları için **kamera tabanlı bir sürülebilir alan algılama yazılım modülü**. Modülün iki ayırt edici özelliği var:
 
 1. **Düşük maliyet.** Modül yalnızca kamera kullanıyor. LiDAR tabanlı sistemlere göre donanım maliyeti çok daha düşük. Bölüm 4.7'deki sonuçlara göre hafif modeller tek bir orta düzey GPU'da gerçek zamanlı çalışabiliyor.
-2. **Güvenlik katmanı.** Modül emin olmadığı alanı "belirsiz" olarak ayrıca bildiriyor. Bölüm 4.4'te gösterdiğimiz gibi bu, görüntünün yaklaşık %4–10'unu belirsiz bırakma karşılığında tehlikeli hatayı %90'ın üzerinde azaltıyor. Araç kontrol sistemi belirsiz bölgede yavaşlayabiliyor, sürücüyü uyarabiliyor ya da başka bir sensöre başvurabiliyor. Bu özellik ek bir hesap yükü getirmiyor.
+2. **Güvenlik katmanı.** Modül emin olmadığı alanı "belirsiz" olarak ayrıca bildiriyor. Bölüm 4.4'te gösterdiğimiz gibi bu, testte görüntünün %3,5–4,9'unu belirsiz bırakma karşılığında tehlikeli hatayı %90'ın üzerinde azaltıyor. Araç kontrol sistemi belirsiz bölgede yavaşlayabiliyor, sürücüyü uyarabiliyor ya da başka bir sensöre başvurabiliyor. Bu özellik ek bir hesap yükü getirmiyor.
 
 Bunlara ek olarak koşul bazlı değerlendirme yöntemimiz, bir müşteriye "bu sistem hangi hava ve ışık koşulunda ne kadar güvenilir" sorusunun cevabını sayısal olarak verebiliyor. Bu da ürünün sınırlarını açıkça belirtmeyi sağlıyor.
 

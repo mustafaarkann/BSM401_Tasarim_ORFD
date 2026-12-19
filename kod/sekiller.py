@@ -6,6 +6,7 @@ import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 import degerlendirme as D
 from analiz import egitimleri_bul, MODEL_ADI
 
@@ -29,7 +30,16 @@ def oku(yol):
     return list(csv.DictReader(open(yol, encoding='utf-8'), delimiter=';'))
 
 
+def virgul(v, _):
+    """Eksen sayilarini Turkce yazar: 0.5 -> 0,5"""
+    return f'{v:g}'.replace('.', ',')
+
+
 def kaydet(fig, yol):
+    for ax in fig.axes:         # sayisal eksenlerde ondalik ayirici virgul olsun
+        for eksen in (ax.xaxis, ax.yaxis):
+            if isinstance(eksen.get_major_formatter(), matplotlib.ticker.ScalarFormatter):
+                eksen.set_major_formatter(matplotlib.ticker.FuncFormatter(virgul))
     fig.savefig(yol, dpi=300, bbox_inches='tight', facecolor='white')
     plt.close(fig)
     print('yazildi:', yol)

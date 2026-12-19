@@ -33,9 +33,9 @@ Veri setinin orijinal eğitim, doğrulama ve test ayrımını değiştirmeden ku
 - **Doğrulama bölümü:** En iyi epoku ve belirsiz bölge eşiğini seçmek için.
 - **Test bölümü:** Yalnızca son ölçüm için. Hiçbir ayarı test sonucuna bakarak değiştirmedik.
 
-Veri setinde kayıt bilgisi ayrıca verilmiyor. Bu yüzden kayıtları dosya adlarındaki zaman damgalarından çıkardık. Art arda iki kare arasında 60 saniyeden uzun boşluk varsa yeni bir kayıt başlıyor kabul ettik (`veri.py`). Bu kuralla toplam 29 kayıt bulduk: eğitimde 21, doğrulamada 3, testte 5. Kayıtlar hem koşul etiketlemesinde (Bölüm 3.2) hem güven aralıklarının hesabında (Bölüm 3.6) kullanıldı.
+Veri setinde kayıt bilgisi ayrıca verilmiyor. Bu yüzden kayıtları dosya adlarındaki zaman damgalarından çıkardık. Art arda iki kare arasında 60 saniyeden uzun boşluk varsa yeni bir kayıt başlıyor kabul ettik (`veri.py`). Bu kuralla toplam 29 kayıt bulduk: eğitimde 21, doğrulamada 3, testte 5. Kayıtlar hem koşul etiketlemesinde (Bölüm 3.2) hem güven aralıklarının hesabında (Bölüm 3.8) kullanıldı.
 
-Elimizdeki kopyadaki görüntü sayıları, veri seti makalesindeki sayılarla tam aynı değil (Tablo 3.1). En büyük fark test bölümünde. Makalede 2.555 görüntü var, bizde 2.193 görüntü var. Koşul sayılarını karşılaştırdığımızda eksik olanın karlı havada ve alacakaranlıkta çekilmiş 359 karelik kayıt olduğunu gördük. SHA-1 doğrulaması bu kopyanın resmi torrentle aynı olduğunu gösterdiği için, bu kaydın yayımlanan veride de bulunmadığını düşünüyoruz. Sonuç olarak test bölümünde karlı hava ve alacakaranlık koşulları hiç yok. Bu iki koşula yalnız doğrulama bölümünde bakabildik.
+Elimizdeki kopyadaki görüntü sayıları, veri seti makalesindeki sayılarla tam aynı değil (Tablo 3.1). En büyük fark test bölümünde. Makalede 2.555 görüntü var, bizde 2.193 görüntü var. Koşul sayılarını karşılaştırdığımızda eksik olanın karlı havada ve alacakaranlıkta çekilmiş 359 karelik kayıt olduğunu gördük. Geriye kalan küçük farkların (testte 3, eğitimde 6 görüntü) nedenini bulamadık. SHA-1 doğrulaması bu kopyanın resmi torrentle aynı olduğunu gösterdiği için, bu kaydın yayımlanan veride de bulunmadığını düşünüyoruz. Sonuç olarak test bölümünde karlı hava ve alacakaranlık koşulları hiç yok. Bu iki koşula yalnız doğrulama bölümünde bakabildik.
 
 **Tablo 3.1.** Bölümlerdeki görüntü ve kayıt sayıları
 
@@ -147,7 +147,13 @@ DeepLabV3+'ı düz çapraz entropiyle ve PIDNet-S ile aynı SGD ayarlarıyla eğ
 
 ROD'u [8]'de verilen ayarlarla eğittik: AdamW, öğrenme oranı 10⁻³, çapraz entropi. Bu modelde yalnızca çıktı ağı güncelleniyor. Bu yüzden eğitim sırasında dondurulmuş kodlayıcıyı da hep değerlendirme kipinde tuttuk.
 
-Üç modelde de öğrenme oranını "poly" kuralıyla azalttık: her adımda lr = lr₀ · (1 − adım / toplam adım)^0,9. Eğitimi karma hassasiyetle (16 bit, `torch.autocast`) yaptık. Bu sayede T4'te hem bellek hem süre kazandık.
+Üç modelde de öğrenme oranını "poly" kuralıyla her adımda azalttık:
+
+{{denklem:lr}}
+
+Burada η₀ başlangıç öğrenme oranını, k o anki adımı, K toplam adım sayısını gösterir. Eşitliğin solundaki değer k. adımda kullanılan öğrenme oranıdır.
+
+Eğitimi karma hassasiyetle (16 bit, `torch.autocast`) yaptık. Bu sayede T4'te hem bellek hem süre kazandık.
 
 ### 3.4.4. Epok sayısı ve en iyi modelin seçimi
 
@@ -190,14 +196,35 @@ Bütün ölçütleri sürülebilir sınıfı için hesapladık. Kullandığımı
 - **YP (yanlış pozitif):** Model sürülebilir dedi, gerçekte sürülemez. Bu tehlikeli hatadır.
 - **YN (yanlış negatif):** Model sürülemez dedi, gerçekte sürülebilir.
 
-Bu kısaltmalarla ölçütler şöyle:
+Bu kısaltmalarla ölçütler şöyle hesaplanıyor. IoU, literatürle karşılaştırmak için kullandığımız ana başarım ölçütü:
 
-- **IoU = DP / (DP + YP + YN).** Literatürle karşılaştırmak için kullandığımız ana başarım ölçütü.
-- **Tehlikeli hata oranı = YP / (DP + YP).** Model "sürülebilir" dediği piksellerin ne kadarında yanılıyor? Bu oran kesinlik (precision) ölçütünün tümleyeni. Tehlikeli hatayı bu şekilde tanımlamamızın nedeni şu: araç yalnızca sürülebilir denilen yere gidecek. Bu yüzden asıl önemli olan o alanın içindeki hata payı.
-- **Duyarlılık = DP / (DP + YN).** Gerçekte sürülebilir olan alanın ne kadarı bulunuyor? Belirsiz bölgenin bedelini, yani vazgeçilen sürülebilir alanı bu ölçütle görüyoruz.
-- **Belirsiz alan oranı** = belirsiz işaretlenen piksel sayısı / bütün piksel sayısı.
-- **Azalma** = 1 − (üç bölgeli tehlikeli hata / iki bölgeli tehlikeli hata). Hipotez H2 bu ölçütle sınanıyor. Azalmayı her zaman aynı modelin iki bölgeli çıktısına göre hesapladık.
-- **Hız:** Saniyede işlenen görüntü sayısı. Ölçümü T4 GPU'da, tek görüntüyle, modelin kendi girdi boyutunda ve 16 bit hassasiyetle yaptık. Önce 20 görüntüyle ısınma yaptık, sonra 1.000 görüntünün süresini ölçtük.
+{{denklem:iou}}
+
+Tehlikeli hata oranı (TH), modelin "sürülebilir" dediği piksellerin ne kadarında yanıldığını gösteriyor. Bu oran kesinlik (precision) ölçütünün tümleyeni:
+
+{{denklem:th}}
+
+Tehlikeli hatayı bu şekilde tanımlamamızın nedeni şu: araç yalnızca sürülebilir denilen yere gidecek. Bu yüzden asıl önemli olan o alanın içindeki hata payı.
+
+Duyarlılık, gerçekte sürülebilir olan alanın ne kadarının bulunduğunu gösteriyor. Belirsiz bölgenin bedelini, yani vazgeçilen sürülebilir alanı bu ölçütle görüyoruz:
+
+{{denklem:duy}}
+
+Denklem (3.2), (3.3) ve (3.4)'te DP, YP ve YN, yukarıda tanımlanan piksel sayılarının bütün karelerdeki toplamıdır.
+
+Belirsiz alan oranı (BAO), belirsiz işaretlenen piksellerin bütün piksellere oranıdır:
+
+{{denklem:bao}}
+
+Burada B belirsiz işaretlenen piksel sayısını, N ise değerlendirilen görüntülerdeki bütün piksel sayısını gösterir.
+
+Azalma, belirsiz bölgenin tehlikeli hatayı ne kadar düşürdüğünü gösteriyor. Hipotez H2 bu ölçütle sınanıyor:
+
+{{denklem:azalma}}
+
+Burada TH₂ aynı modelin iki bölgeli, TH₃ ise üç bölgeli çıktısının tehlikeli hata oranıdır. Azalmayı her zaman aynı modelin iki bölgeli çıktısına göre hesapladık.
+
+**Hız**, saniyede işlenen görüntü sayısıdır. Ölçümü T4 GPU'da, tek görüntüyle, modelin kendi girdi boyutunda ve 16 bit hassasiyetle yaptık. Önce 20 görüntüyle ısınma yaptık, sonra 1.000 görüntünün süresini ölçtük.
 
 Ölçütleri her kare için ayrı ayrı hesaplayıp ortalamasını almadık. Önce bütün karelerin piksel sayımlarını topladık, ölçütü bu toplamdan hesapladık. ORFD'deki sonuçlar da bu şekilde veriliyor [4]. Koşul tablolarında aynı hesabı yalnız o koşuldaki karelerle yaptık.
 
@@ -205,7 +232,7 @@ Bu kısaltmalarla ölçütler şöyle:
 
 **Hesap düzeni.** Değerlendirmeyi bir kez yaptık. Her kare için doğru ve yanlış "sürülebilir" piksellerin olasılıklarını 0,5–1 aralığında 500 kutulu (0,001 genişlikli) bir histogramda sakladık. Eşik seçimi, risk-kapsama eğrisi, koşul tabloları ve güven aralıkları bu sayımlardan hesaplandı. Bu sayede modelleri tekrar çalıştırmamız gerekmedi (Bölüm 2.4).
 
-Bu düzenin bilinen bir sınırlaması var. Olasılıkların çok büyük kısmı son kutuda, yani 0,999 ile 1 arasında yığılıyor. Bu kutunun içi ayrıştırılamıyor. Bu yüzden DeepLabV3+ ve ROD'da risk-kapsama eğrisinin %10 ve %15 düzeyleri aynı değeri veriyor. Bu sorunu çözmek bütün modellerin yeniden değerlendirilmesini gerektiriyordu. Zaman kısıtı yüzünden bunu yapamadık. Sonuçları yorumlarken bu sınırlamayı göz önünde tuttuk (Bölüm 4).
+Bu düzenin bilinen bir sınırlaması var. Olasılıkların çok büyük kısmı son kutuda, yani 0,999 ile 1 arasında yığılıyor. Bu kutunun içi ayrıştırılamıyor. Bu yüzden DeepLabV3+, ROD ve toplulukta risk-kapsama eğrisinin %10 ve %15 düzeyleri aynı değeri veriyor. Bu sorunu çözmek bütün modellerin yeniden değerlendirilmesini gerektiriyordu. Zaman kısıtı yüzünden bunu yapamadık. Sonuçları yorumlarken bu sınırlamayı göz önünde tuttuk (Bölüm 4).
 
 **Kodun doğrulanması.** Değerlendirme kodunu altı birim testiyle sınadık (`test_degerlendirme.py`). Bu testlerden biri önerideki elle hesaplanmış örnek: 1.000 piksellik bir görüntüde tehlikeli hata %8'den %5'e iniyor, yani %37,5 azalıyor. Ayrıca histogram yöntemiyle hesaplanan ölçütlerin, gerçek boyutta (1280×720) doğrudan hesapla aynı sonucu verdiğini kontrol ettik.
 
@@ -217,7 +244,11 @@ Topluluğu iki nedenle denedik:
 1. Ek eğitim gerektirmiyor.
 2. Farklı yapıdaki modeller farklı yerlerde yanıldığı için ortalamanın hem başarımı hem güven puanının kalitesini artırması bekleniyor [15].
 
-Topluluğun hızını, üç modelin art arda çalıştığını varsayarak hesapladık: 1 / (1/hız₁ + 1/hız₂ + 1/hız₃).
+Topluluğun hızını, üç modelin art arda çalıştığını varsayarak hesapladık:
+
+{{denklem:hiz}}
+
+Burada hₜ topluluğun, h₁, h₂ ve h₃ ise sırasıyla PIDNet-S, DeepLabV3+ ve ROD'un saniyede işlediği görüntü sayısıdır.
 
 Öneride aynı modelin farklı tohumlarla eğitilmiş üç kopyasının topluluğu da vardı. Tohum sayısı azaldığı için bunu yapmadık (Bölüm 5).
 

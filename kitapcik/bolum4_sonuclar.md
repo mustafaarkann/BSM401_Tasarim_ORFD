@@ -53,8 +53,14 @@ Canlı deneme sayfası, modeli kendi seçtiğimiz bir fotoğraf üzerinde deneme
 
 - Fotoğraf yüklemek ya da ORFD test bölümünden rastgele bir kare seçmek.
 - Modeli seçmek: PIDNet-S, DeepLabV3+, ROD ya da topluluk.
-- "Temkin" kaydırıcısıyla üst eşiği değiştirmek. Kaydırıcının değeri s ise eşik t = 1 − 0,5·10^(−s) oluyor. Böylece 0,9, 0,99, 0,999 gibi 1'e çok yakın eşikler kaydırıcıda eşit aralıklarla diziliyor.
+- "Temkin" kaydırıcısıyla üst eşiği değiştirmek.
 - "Modelin kendi eşiği" düğmesiyle doğrulamada seçilen eşiğe dönmek.
+
+Temkin kaydırıcısının değeri s (0 ile 3 arası) ile üst eşik t arasındaki ilişki şöyle:
+
+{{denklem:temkin}}
+
+s = 0 iken eşik 0,5 olur, yani belirsiz bölge kalmaz. s = 1, 2 ve 3 için eşik sırasıyla 0,95, 0,995 ve 0,9995 olur. Böylece 1'e çok yakın eşikler kaydırıcıda eşit aralıklarla diziliyor.
 
 Sayfa, yeşil ve sarı alanın görüntüdeki payını yazıyor. ORFD karesinde ayrıca tehlikeli hatayı da gösteriyor. Aynı görüntü için olasılıklar bir kez hesaplanıp saklanıyor. Bu sayede kaydırıcı oynatıldığında model yeniden çalıştırılmıyor ve sonuç anında değişiyor.
 
@@ -83,7 +89,7 @@ Eğitimlerin hepsini Google Colab'da NVIDIA Tesla T4 GPU ile yaptık. Yapılan e
   - Bölüm 3.4.4'te anlattığımız gibi 15. epoktaki ağırlıkları kullandık.
 - **PIDNet-S, tohum 1:**
   - Doğrulama IoU'su yine %77,4 çıktı.
-  - Test IoU'su tohum 0'dan 3,8 puan düşük çıktı (%87,9).
+  - Test IoU'su tohum 0'dan 3,9 puan düşük çıktı (%87,9).
   - Bu fark, hafif modelin sonucunun eğitimin rastgeleliğine ne kadar bağlı olduğunu gösteriyor.
 - **DeepLabV3+, tohum 0 ve 1:**
   - İki eğitimin sonuçları birbirine yakın: test IoU %93,7 ve %94,2.
@@ -162,7 +168,7 @@ Testte eğrilerin hepsi belirsiz alan %5'e ulaşmadan hızla düşüyor ve sonra
 
 Doğrulamada PIDNet-S ve ROD'un eğrileri birbirine yakın. DeepLabV3+ ve topluluğun eğrileri ise bu iki modelin belirgin olarak altında. Bu da topluluğun ve DeepLabV3+'ın güven puanlarının hatalı pikselleri daha iyi ayırdığını gösteriyor.
 
-Tablo 4.2'de DeepLabV3+ ve ROD için %10 ile %15 düzeyleri aynı çıkıyor. Bu, Bölüm 3.6'da anlattığımız histogram çözünürlüğü sınırlamasından kaynaklanıyor. Bu iki model piksellerin büyük kısmına 0,999'un üstünde olasılık veriyor ve bu son kutunun içi ayrıştırılamıyor. Bu yüzden bu iki değeri gerçek değerin üst sınırı olarak okumak gerekiyor.
+Tablo 4.2'de DeepLabV3+, ROD ve topluluk için %10 ile %15 düzeyleri aynı çıkıyor. Bu, Bölüm 3.6'da anlattığımız histogram çözünürlüğü sınırlamasından kaynaklanıyor. Bu modeller piksellerin büyük kısmına 0,999'un üstünde olasılık veriyor ve bu son kutunun içi ayrıştırılamıyor. Bu yüzden %15 düzeyindeki değerleri gerçek değerin üst sınırı olarak okumak gerekiyor.
 
 ## 4.5. Koşullara Göre Sonuçlar
 
@@ -197,7 +203,7 @@ Tablolardan çıkardığımız sonuçlar şunlar:
    - Bu, bütün test bölümünün tek bir IoU ortalamasıyla verilmesinin (Bölüm 1.3) güvenlik açısından önemli farkları gizlediğini gösteriyor.
 2. **En zor test koşulu hafif model için yağmur.**
    - PIDNet-S'in yağmurlu kayıttaki tehlikeli hatası %10,88. Bu oran diğer modellerin yaklaşık üç katı.
-   - Bu kayıt aynı zamanda karanlıkta çekilmiş (tes_03, Şekil 4.1). Hangi etkinin baskın olduğunu ayıramıyoruz.
+   - Bu kayıt, makaledeki sayılardan çıkan etikete göre karanlık koşulda (tes_03). Ancak Şekil 4.1'deki karede görüldüğü gibi görüntü bulutlu bir gündüz kadar aydınlık. Bu yüzden yağmurun ve ışığın etkisini bu kayıtta ayıramıyoruz.
 3. **Belirsiz bölgeyle bütün test koşullarında tehlikeli hata en fazla %0,74'e iniyor.** En büyük kazanç da tam olarak en kötü koşullarda oluyor. Örneğin PIDNet-S'in yağmurdaki tehlikeli hatası %10,88'den %0,74'e iniyor.
 4. **Doğrulamadaki en zor koşul karlı ve karanlık kayıt.**
    - Bütün modellerin IoU'su en düşük bu kayıtta.
@@ -343,7 +349,7 @@ Bölüm 2.2'deki gereksinimlerin durumu Tablo 4.7'de verilmiştir.
 | Veri seti resmi kanallardan indirilemedi | Torrentin paylaşanı yok; Baidu yurt dışından kayıt kabul etmiyor | Topluluk kopyası alındı ve SHA-1 ile doğrulandı (öneride B planı) |
 | Gözle koşul etiketleri tutarsız çıktı (hava κ = 0,46) | Kameranın otomatik pozlaması; sis ve yağmurun görüntüde benzemesi | İki kişinin etiketleri makaledeki sayılara uyacak şekilde tamsayılı programlamayla birleştirildi |
 | Değerlendirme sırasında Colab'ın belleği doldu ve oturum çöktü | Eğitim önbelleği ve işletim sisteminin dosya önbelleği belleği doldurdu | Değerlendirme 150 karelik parçalara bölündü; her parça ayrı bir süreçte çalışıyor |
-| Colab bağlantısı uzun eğitimlerde, özellikle gece koptu | Ücretsiz/kısıtlı Colab'ın oturum sınırları | Her epok ayrı süreçte; durum Drive'a önce geçici adla yazılıp sonra yeniden adlandırılıyor; kaldığı yerden devam |
+| Colab bağlantısı uzun eğitimlerde, özellikle gece koptu | Colab'ın oturum sınırları | Her epok ayrı süreçte; durum Drive'a önce geçici adla yazılıp sonra yeniden adlandırılıyor; kaldığı yerden devam |
 | Güven aralığı hesabı yaklaşık 20 GB bellek istedi | `.npz` dosyasındaki dizi her kare için yeniden açılıyordu | Diziler bir kez okunacak şekilde düzeltildi |
 | Yerel testte eğitim takıldı | Windows'ta veri yükleyicinin yardımcı süreçleri takılıyor | Yardımcı süreç sayısı ortam değişkenine bağlandı (Colab'da 2, yerelde 0) |
 | Topluluk raporu Colab'da hata verdi (KeyError) | İlk eğitimlerin özet dosyalarında parametre sayısı alanı yoktu | Alan yoksa "bilinmiyor" yazılacak şekilde düzeltildi |

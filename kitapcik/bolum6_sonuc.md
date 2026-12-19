@@ -1,18 +1,20 @@
 # BÖLÜM 6. SONUÇ VE ÖNERİLER
 
+Bu bölümde önce araştırma sorularına ve hipotezlere bulduğumuz cevapları özetliyoruz. Ardından çalışmanın katkılarını, sınırlamalarını ve gelecekte yapılabilecek çalışmaları veriyoruz. Son olarak bu projeden edindiğimiz kazanımları anlatıyoruz.
+
 ## 6.1. Sonuçlar
 
 Bu çalışmada yalnız kamera görüntüsüyle arazide sürülebilir alanı bulan dört modeli aynı veri, aynı kod ve aynı ölçütlerle değerlendirdik. Bu modeller PIDNet-S, DeepLabV3+, ROD ve bu üçünün topluluğu. Modellere emin olmadıkları alanı ayrıca bildiren bir "belirsiz bölge" çıktısı ekledik. Bölüm 1.4'teki araştırma sorularına bulduğumuz cevaplar şunlar:
 
 **1. Yalnız kamera kullanan bir model hangi koşullarda güvenilir?**
-- Elimizdeki test bölümünde bütün modeller ve eğitimler her koşulda %85'in üstünde IoU'ya ulaştı.
+- Elimizdeki test bölümünde bütün modeller ve eğitimler her koşulda yaklaşık %85 ve üzerinde IoU'ya ulaştı. En düşük değer %85,0 (PIDNet-S tohum 1, parlak ışık).
 - Koşullar arasındaki asıl fark IoU'da değil, tehlikeli hatada ortaya çıktı. Yağmurlu, sisli ve karanlık koşullarda modelin "sürülebilir" dediği alandaki hata payı, güneşli ve gün ışığındaki koşullara göre yaklaşık iki kat daha büyük.
-- Hafif modelde yağmurlu kayıtta bu oran %10,9'a çıktı.
+- Hafif modelin tohum 0 eğitiminde yağmurlu kayıtta bu oran %10,9'a çıktı (tohum 1'de %5,6).
 - Test bölümünde bulunmayan karlı ve karanlık koşul, doğrulama bölümünde bütün modeller için en zor koşul oldu.
 - Sonuç olarak yalnız kamera, iyi koşullarda yeterli görünüyor. Kötü hava ve düşük ışıkta ise modelin hata payı belirgin olarak artıyor. Bu yüzden ortalama tek bir IoU değeri, güvenlik açısından önemli farkları gizliyor.
 
 **2. Farklı modeller ve topluluk nasıl ayrışıyor?**
-- Hafif model (PIDNet-S) IoU'da diğerlerinden yaklaşık 4 puan geride kaldı. Tehlikeli hatada ise diğerlerinden anlamlı olarak farklı değil.
+- Hafif model (PIDNet-S) IoU'da diğerlerinden yaklaşık 4 puan geride kaldı. İki bölgeli tehlikeli hatada ise diğerlerinden anlamlı olarak farklı değil.
 - Büyük ön eğitimli model (ROD), 4,4 milyon parametreli DeepLabV3+'tan daha iyi bir sonuç vermedi. Üstelik yaklaşık 20 kat yavaş.
 - Topluluk en düşük tehlikeli hatayı verdi. Ancak üç modeli art arda çalıştırdığı için gerçek zamanlı kullanıma uygun değil.
 - Anlık kullanım için DeepLabV3+ ya da PIDNet-S'i uygun bulduk. Kayıtlı görüntülerin incelenmesi için topluluğu uygun bulduk.
@@ -38,7 +40,7 @@ Bu çalışmada yalnız kamera görüntüsüyle arazide sürülebilir alanı bul
 
 - Elimizdeki test bölümünde karlı hava ve alacakaranlık koşulları yok. Bu koşullar hakkındaki bulgularımız tek bir doğrulama kaydına dayanıyor.
 - Doğrulama ve test bölümlerinde hava ile ışık birlikte değişiyor ve birçok koşul tek bir kayıttan geliyor. Koşul sonuçları kesin bir sıralama değil, eğilim olarak yorumlanmalı.
-- Eğitim sayısı planlanandan az. Hafif modelin iki eğitimi arasında test IoU'sunda 3,8 puan fark var. Bu da tek bir eğitime dayanan sonuçların yanıltıcı olabileceğini gösteriyor.
+- Eğitim sayısı planlanandan az. Hafif modelin iki eğitimi arasında test IoU'sunda 3,9 puan fark var. Bu da tek bir eğitime dayanan sonuçların yanıltıcı olabileceğini gösteriyor.
 - Olasılık histogramının çözünürlüğü (0,001) 1'e çok yakın olasılıkları ayırmaya yetmedi. Bu, bazı risk-kapsama değerlerini etkiledi.
 - Bütün değerlendirme tek bir veri setinde ve kayıtlı görüntülerde yapıldı. Model gerçek bir araçta denenmedi.
 - Sürülebilirliği veri setinin tanımıyla, binek bir otomobil için ele aldık. Farklı araç tipleri için sürülebilirlik farklı olabilir.
@@ -48,7 +50,7 @@ Bu çalışmada yalnız kamera görüntüsüyle arazide sürülebilir alanı bul
 1. **Yerli ve daha dengeli bir veri seti.** Türkiye'deki orman ve tarım yollarında kar, sis ve gece koşullarında görüntü toplanması. Hava ve ışık koşullarının birbirinden bağımsız değiştiği kayıtlarla etkilerinin ayrılması.
 2. **Daha fazla eğitim.** Her modelin en az üç kez eğitilmesi. Aynı modelin farklı eğitimlerinden kurulan topluluğun denenmesi.
 3. **Daha ince olasılık histogramı.** Olasılıkların logaritmik ölçekte ya da ham çıktı (logit) üzerinden saklanması. Böylece 0,999'un üstündeki değerler de ayrıştırılabilir.
-4. **Güven puanının iyileştirilmesi.** Modellerin aşırı emin olduğu görüldü, seçilen eşikler 0,99'un üstündeydi. Sıcaklık ölçekleme gibi kalibrasyon yöntemleri ya da ham çıktıya dayalı güven ölçüleri [18] denenebilir.
+4. **Güven puanının iyileştirilmesi.** Modellerin aşırı emin olduğu görüldü: seçilen eşikler 0,93 ile 0,998 arasındaydı ve çoğu 0,99'a çok yakındı. Sıcaklık ölçekleme gibi kalibrasyon yöntemleri ya da ham çıktıya dayalı güven ölçüleri [18] denenebilir.
 5. **Koşula göre eşik.** Sabit bir eşik, zor koşullarda daha fazla alanı belirsiz bıraktı. Görüntünün parlaklığına ya da modelin genel belirsizliğine göre ayarlanan bir eşik denenebilir.
 6. **Zamansal tutarlılık.** Video karelerinin art arda geldiği bilgisi kullanılarak, tek karelik hataların ve belirsiz alanın azaltılması.
 7. **Gömülü donanım ve saha denemesi.** Hafif modellerin araç üzerinde kullanılabilecek gömülü bir bilgisayarda hız ve güç ölçümü ve kontrollü bir alanda gerçek araçla denenmesi. Sistem kalıcı bir hizmete dönüşürse sızma testi gibi güvenlik testlerinin yapılması.
@@ -61,6 +63,6 @@ Bu proje boyunca derin öğrenmeyle görüntü bölütleme modellerinin eğitilm
 Sınırlı ve kesintili bir hesaplama ortamında çalışmak bize yazılım tasarımı açısından da önemli dersler verdi:
 - Kaldığı yerden devam edebilen bir kod yazmanın önemi.
 - İşi küçük parçalara bölmenin faydası.
-- Kodu önce sahte veriyle denemenin kısıtlı GPU süremizden kazandırdığı.
+- Kodu önce sahte veriyle denemenin kısıtlı GPU süremizi korumadaki faydası.
 
 Plandan sapmak zorunda kaldığımız her noktada kararımızı ve gerekçesini kaydetmenin, sonuçları dürüstçe raporlamayı kolaylaştırdığını da deneyimledik.
